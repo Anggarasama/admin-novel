@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin Novel — Anggara</title>
 <style>html,body{margin:0;height:100%;background:#0b1020;font-family:system-ui,sans-serif}
-#bar{position:fixed;top:10px;right:10px;z-index:99;display:flex;gap:8px;align-items:center;background:rgba(15,20,40,.88);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;backdrop-filter:blur(8px)}
+#bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);touch-action:none;cursor:grab;box-shadow:0 8px 28px rgba(0,0,0,.45);z-index:99;display:flex;gap:8px;align-items:center;background:rgba(15,20,40,.88);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;backdrop-filter:blur(8px)}
 #bar label{color:#cdd6ff;font-size:12px;font-weight:600;letter-spacing:.04em}
 #mode{background:#1b2447;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 10px;font-size:13px;max-width:62vw}
 iframe{position:fixed;inset:0;width:100%;height:100dvh;border:0;display:none;background:#0b1020}
 iframe.on{display:block}</style></head><body>
-<div id="bar"><label for="mode">Mode</label><select id="mode"><option value="se">Komentar Solve Everything</option><option value="ev">Komentar Evelyn</option><option value="tch">Komentar The Copying Hell</option></select></div>
+<div id="bar" title="Geser untuk memindahkan"><span aria-hidden="true" style="color:#8ea2ff;font-size:14px;cursor:grab;padding:0 2px">⠿</span><label for="mode">Mode</label><select id="mode"><option value="se">Komentar Solve Everything</option><option value="ev">Komentar Evelyn</option><option value="tch">Komentar The Copying Hell</option></select></div>
 <iframe id="f-se" title="Komentar Solve Everything" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;id&quot;&gt;
 &lt;head&gt;
@@ -1368,4 +1368,10 @@ sel.addEventListener('change',function(){show(sel.value)});
 var saved=null;try{saved=localStorage.getItem('admin-novel-mode')}catch(e){}
 if(saved&&document.getElementById('f-'+saved))sel.value=saved;
 show(sel.value);
+
+(function(){var bar=document.getElementById('bar');try{var pos=JSON.parse(localStorage.getItem('admin-novel-bar-pos')||'null');if(pos){bar.style.left=pos.x+'px';bar.style.top=pos.y+'px';bar.style.bottom='auto';bar.style.transform='none';}}catch(e){}
+var sx,sy,ox,oy,drag=false;
+bar.addEventListener('pointerdown',function(e){if(e.target.id==='mode')return;drag=true;var r=bar.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;bar.setPointerCapture(e.pointerId);bar.style.cursor='grabbing';});
+bar.addEventListener('pointermove',function(e){if(!drag)return;var x=Math.max(4,Math.min(innerWidth-bar.offsetWidth-4,ox+e.clientX-sx));var y=Math.max(4,Math.min(innerHeight-bar.offsetHeight-4,oy+e.clientY-sy));bar.style.left=x+'px';bar.style.top=y+'px';bar.style.bottom='auto';bar.style.transform='none';});
+bar.addEventListener('pointerup',function(e){if(!drag)return;drag=false;bar.style.cursor='grab';var r=bar.getBoundingClientRect();try{localStorage.setItem('admin-novel-bar-pos',JSON.stringify({x:r.left,y:r.top}))}catch(err){}});})();
 </script></body></html>
