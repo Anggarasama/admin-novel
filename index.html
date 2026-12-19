@@ -1,0 +1,1368 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Novel — Anggara</title>
+<style>html,body{margin:0;height:100%;background:#0b1020;font-family:system-ui,sans-serif}
+#bar{position:fixed;top:10px;right:10px;z-index:99;display:flex;gap:8px;align-items:center;background:rgba(15,20,40,.88);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;backdrop-filter:blur(8px)}
+#bar label{color:#cdd6ff;font-size:12px;font-weight:600;letter-spacing:.04em}
+#mode{background:#1b2447;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 10px;font-size:13px;max-width:62vw}
+iframe{position:fixed;inset:0;width:100%;height:100dvh;border:0;display:none;background:#0b1020}
+iframe.on{display:block}</style></head><body>
+<div id="bar"><label for="mode">Mode</label><select id="mode"><option value="se">Komentar Solve Everything</option><option value="ev">Komentar Evelyn</option><option value="tch">Komentar The Copying Hell</option></select></div>
+<iframe id="f-se" title="Komentar Solve Everything" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Author Panel — Life After War&lt;/title&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Crimson+Text:ital,wght@0,400;1,400&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+/* ─── TOKENS — palette diringankan ~15 stop ─── */
+:root {
+  --bg:      #141927;
+  --sb:      #18202e;
+  --surf:    #1d2538;
+  --surf2:   #232e44;
+  --surf3:   #2a3850;
+  --border:  #2e3f58;
+  --border2: #384e68;
+  --text:    #d4e0f0;
+  --text2:   #9ab4d0;
+  --muted:   #5a7898;
+  --blue:    #4b8cf0;
+  --blue2:   #3b7ae0;
+  --danger:  #f06060;
+  --success: #34d670;
+  --g-author:    #22c55e;
+  --g-author-bg: rgba(34,197,94,.1);
+  --g-author-bd: rgba(34,197,94,.28);
+  --g-co:        #06b6d4;
+  --g-co-bg:     rgba(6,182,212,.1);
+  --g-co-bd:     rgba(6,182,212,.28);
+  --ease:   cubic-bezier(.4,0,.2,1);
+  --radius: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:&#x27;Inter&#x27;,sans-serif;font-size:13px;background:var(--bg);color:var(--text);line-height:1.5}
+input,textarea,button,select{font-family:inherit;font-size:inherit}
+button{cursor:pointer;border:none;background:none;color:inherit}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ─── BADGES ─── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.badge::before{content:&#x27;✦&#x27;;font-size:8px}
+.badge-author{background:var(--g-author-bg);color:var(--g-author);border:1px solid var(--g-author-bd);text-shadow:0 0 10px rgba(34,197,94,.7);animation:glowA 2.5s ease-in-out infinite}
+@keyframes glowA{0%,100%{box-shadow:0 0 8px rgba(34,197,94,.3),0 0 18px rgba(34,197,94,.1)}50%{box-shadow:0 0 14px rgba(34,197,94,.6),0 0 32px rgba(34,197,94,.25)}}
+.badge-coauthor{background:var(--g-co-bg);color:var(--g-co);border:1px solid var(--g-co-bd);text-shadow:0 0 10px rgba(6,182,212,.7);animation:glowC 2.5s ease-in-out infinite}
+@keyframes glowC{0%,100%{box-shadow:0 0 8px rgba(6,182,212,.3),0 0 18px rgba(6,182,212,.1)}50%{box-shadow:0 0 14px rgba(6,182,212,.6),0 0 32px rgba(6,182,212,.25)}}
+
+/* ─── SCREENS ─── */
+.screen{position:fixed;inset:0;z-index:10}
+.hidden{display:none!important}
+
+/* ─── LOGIN ─── */
+#login-screen{background:var(--bg);display:flex;align-items:center;justify-content:center}
+#login-screen::before{content:&#x27;&#x27;;position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 28% 38%,rgba(34,197,94,.05) 0%,transparent 68%),radial-gradient(ellipse 50% 40% at 72% 65%,rgba(6,182,212,.05) 0%,transparent 68%)}
+.login-card{width:340px;max-width:calc(100vw - 32px);background:var(--surf);border:1px solid var(--border);border-radius:16px;padding:36px 32px;position:relative;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.login-logo{width:46px;height:46px;background:linear-gradient(135deg,var(--surf2),var(--surf3));border:1px solid var(--border2);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.login-title{font-size:19px;font-weight:700;margin-bottom:3px}
+.login-sub{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px}
+.form-label{display:block;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin-bottom:6px}
+.form-input{width:100%;background:var(--surf2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 13px;margin-bottom:13px;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--blue)}
+.form-input option{background:var(--surf2)}
+.btn-primary{width:100%;background:var(--blue);color:#fff;border-radius:8px;padding:11px;font-weight:600;font-size:13px;letter-spacing:.04em;transition:background .2s,opacity .2s;margin-top:4px}
+.btn-primary:hover{background:var(--blue2)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.login-err{color:var(--danger);font-size:11px;text-align:center;margin-top:10px;min-height:16px}
+.login-divider{border:none;border-top:1px solid var(--border);margin:18px 0}
+.login-hint{color:var(--muted);font-size:10px;text-align:center;line-height:1.65}
+.login-hint code{background:var(--surf2);padding:1px 5px;border-radius:3px;font-family:monospace;color:var(--text2);font-size:10px}
+
+/* ─── OVERLAY ─── */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);padding:16px}
+
+/* ─── PROFILE MODAL ─── */
+.profile-card{width:420px;max-width:100%;background:var(--surf);border:1px solid var(--border2);border-radius:16px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.profile-card h2{font-size:16px;font-weight:700;margin-bottom:3px}
+.profile-card .sub{color:var(--muted);font-size:11px;margin-bottom:24px}
+.badge-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.badge-option{border:2px solid var(--border2);border-radius:12px;padding:16px 12px;background:var(--surf2);display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.badge-option:hover{background:var(--surf3)}
+.badge-option.selected-author{border-color:var(--g-author);background:rgba(34,197,94,.06);box-shadow:0 0 14px rgba(34,197,94,.18),inset 0 0 10px rgba(34,197,94,.04)}
+.badge-option.selected-coauthor{border-color:var(--g-co);background:rgba(6,182,212,.06);box-shadow:0 0 14px rgba(6,182,212,.18),inset 0 0 10px rgba(6,182,212,.04)}
+.badge-option p{font-size:10px;color:var(--text2);text-align:center;line-height:1.5}
+.profile-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text2);border-radius:8px;padding:8px 18px;font-weight:500;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--blue);color:var(--text)}
+.btn-save{background:var(--blue);color:#fff;border-radius:8px;padding:8px 22px;font-weight:600;transition:background .2s}
+.btn-save:hover{background:var(--blue2)}
+
+/* ─── ADD CHAPTER MODAL ─── */
+.chapter-card{width:420px;max-width:100%;background:var(--surf);border:1px solid var(--border2);border-radius:16px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.chapter-card h2{font-size:16px;font-weight:700;margin-bottom:3px}
+.chapter-card .sub{color:var(--muted);font-size:11px;margin-bottom:24px}
+.hint-box{background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:9px 13px;font-family:monospace;font-size:11px;color:var(--text2);margin-bottom:13px;word-break:break-all}
+.hint-box strong{color:var(--blue)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+
+/* ─── APP SHELL ─── */
+#app{position:fixed;inset:0;display:grid;grid-template-rows:50px 1fr;grid-template-columns:236px 1fr;grid-template-areas:&quot;topbar topbar&quot; &quot;sidebar main&quot;}
+
+/* ─── TOPBAR ─── */
+#topbar{grid-area:topbar;display:flex;align-items:center;background:var(--sb);border-bottom:1px solid var(--border);padding:0 18px 0 0}
+.tb-brand{width:236px;padding:0 18px;display:flex;align-items:center;gap:9px;border-right:1px solid var(--border);height:100%;flex-shrink:0}
+.tb-brand-icon{font-size:17px}
+.tb-brand-text{display:flex;flex-direction:column}
+.tb-brand-title{font-weight:700;font-size:12px;letter-spacing:.04em;color:var(--text)}
+.tb-brand-sub{font-size:10px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.tb-spacer{flex:1}
+.tb-author{display:flex;align-items:center;gap:10px}
+.tb-author-name{font-weight:600;font-size:12px;color:var(--text);white-space:nowrap}
+.tb-edit-btn{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;padding:5px 9px;border-radius:6px;border:1px solid transparent;transition:border-color .2s,color .2s,background .2s;white-space:nowrap}
+.tb-edit-btn:hover{border-color:var(--border2);color:var(--text);background:var(--surf)}
+.tb-sep{width:1px;height:22px;background:var(--border);margin:0 2px;flex-shrink:0}
+.tb-logout{color:var(--muted);font-size:11px;padding:6px 11px;border-radius:6px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s;white-space:nowrap}
+.tb-logout:hover{color:var(--danger);border-color:rgba(240,96,96,.3);background:rgba(240,96,96,.06)}
+
+/* ─── SIDEBAR ─── */
+#sidebar{grid-area:sidebar;background:var(--sb);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.sb-head{display:flex;align-items:center;padding:13px 14px 11px;gap:8px;flex-shrink:0}
+.sb-head h3{flex:1;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn-add-ch{width:26px;height:26px;border-radius:7px;border:1px solid var(--border2);color:var(--text2);font-size:16px;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s,background .2s}
+.btn-add-ch:hover{border-color:var(--blue);color:var(--blue);background:rgba(75,140,240,.08)}
+#ch-list{flex:1;overflow-y:auto;padding:4px 8px 14px}
+.ch-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent;margin-bottom:2px;transition:background .15s}
+.ch-item:hover{background:var(--surf)}
+.ch-item.active{background:var(--surf2);border-color:var(--border)}
+.ch-order{min-width:22px;height:22px;background:var(--surf3);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text2);flex-shrink:0}
+.ch-item.active .ch-order{background:var(--blue);color:#fff}
+.ch-name{font-size:12px;font-weight:500;color:var(--text2);line-height:1.35;flex:1}
+.ch-item.active .ch-name{color:var(--text)}
+.sb-empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:11px;line-height:1.6}
+
+/* ─── MAIN ─── */
+#main{grid-area:main;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.main-placeholder{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:10px}
+.main-placeholder .ph-icon{font-size:34px;opacity:.35}
+.main-placeholder p{font-size:12px;text-align:center;line-height:1.6}
+#ch-view{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.main-head{padding:14px 22px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;flex-shrink:0;background:var(--sb)}
+.main-head-info{flex:1;min-width:0}
+.main-head h2{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main-head .slug{font-family:monospace;font-size:10px;color:var(--muted);margin-top:2px}
+.btn-refresh{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:7px;flex-shrink:0;border:1px solid var(--border2);color:var(--text2);font-size:11px;font-weight:500;transition:border-color .2s,color .2s,background .2s}
+.btn-refresh:hover{border-color:var(--blue);color:var(--blue);background:rgba(75,140,240,.06)}
+#cmt-scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 22px}
+.cmt-empty-dash{text-align:center;color:var(--muted);font-size:11px;padding:56px 0;line-height:1.8}
+.loading-pulse{text-align:center;color:var(--muted);font-size:11px;padding:36px 0}
+.loading-pulse::after{content:&#x27;...&#x27;;animation:dots 1.5s steps(3,end) infinite}
+@keyframes dots{0%,100%{content:&#x27;.&#x27;}33%{content:&#x27;..&#x27;}66%{content:&#x27;...&#x27;}}
+
+/* ─── COMMENT CARD ─── */
+.cmt-card{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px 12px;margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.cmt-card:hover{border-color:var(--border2)}
+.cmt-head-row{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.cmt-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#fff;flex-shrink:0}
+.cmt-reader-name{font-weight:600;font-size:12px;color:var(--text)}
+.cmt-time{font-size:10px;color:var(--muted)}
+.cmt-text{font-family:&#x27;Crimson Text&#x27;,serif;font-size:15px;color:var(--text2);line-height:1.72;margin-bottom:10px}
+.cmt-footer{display:flex;align-items:center;gap:8px}
+.replied-tag{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--success);padding:2px 8px;background:rgba(52,214,112,.08);border:1px solid rgba(52,214,112,.18);border-radius:10px}
+.btn-reply{padding:5px 13px;border-radius:7px;border:1px solid var(--border2);color:var(--text2);font-size:11px;font-weight:500;transition:border-color .2s,color .2s,background .2s}
+.btn-reply:hover{border-color:var(--blue);color:var(--blue);background:rgba(75,140,240,.06)}
+.btn-reply.active{background:rgba(75,140,240,.12);border-color:var(--blue);color:var(--blue)}
+.btn-del-cmt{margin-left:auto;padding:4px 8px;border-radius:6px;font-size:10px;color:var(--muted);transition:color .2s,background .2s}
+.btn-del-cmt:hover{color:var(--danger);background:rgba(240,96,96,.08)}
+
+/* ─── REPLIES ─── */
+.replies-wrap{margin-top:9px;padding-top:9px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:7px}
+.reply-card{background:var(--surf2);border-radius:8px;padding:10px 13px;border-left:3px solid transparent}
+.reply-card.role-author{border-left-color:var(--g-author)}
+.reply-card.role-coauthor{border-left-color:var(--g-co)}
+.reply-header{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.reply-author-name{font-weight:600;font-size:12px;color:var(--text)}
+.reply-time{font-size:10px;color:var(--muted)}
+.btn-del-reply{margin-left:auto;padding:3px 7px;border-radius:5px;font-size:10px;color:var(--muted);transition:color .2s,background .2s}
+.btn-del-reply:hover{color:var(--danger);background:rgba(240,96,96,.1)}
+.reply-text{font-family:&#x27;Crimson Text&#x27;,serif;font-size:14px;color:var(--text2);line-height:1.68}
+
+/* ─── REPLY FORM ─── */
+.reply-form{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);overflow:hidden;animation:slideDown .2s var(--ease)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.reply-author-preview{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:9px;font-size:11px;color:var(--muted)}
+.reply-form textarea{width:100%;background:var(--surf3);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 12px;resize:none;outline:none;font-family:&#x27;Crimson Text&#x27;,serif;font-size:15px;line-height:1.58;transition:border-color .2s;min-height:86px}
+.reply-form textarea:focus{border-color:var(--blue)}
+
+/* ══ TOMBOL BALAS — vertikal &amp; full-width ══ */
+.reply-form-btns{
+  display:flex;
+  flex-direction:column;   /* tumpuk vertikal */
+  gap:7px;
+  margin-top:9px;
+}
+.btn-cancel-reply{
+  width:100%;
+  padding:9px;
+  border-radius:8px;
+  border:1px solid var(--border2);
+  color:var(--text2);
+  font-size:11px;font-weight:500;text-align:center;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.btn-cancel-reply:hover{border-color:var(--blue);color:var(--text);background:rgba(75,140,240,.05)}
+.btn-send-reply{
+  width:100%;
+  padding:9px;
+  border-radius:8px;
+  background:var(--blue);color:#fff;
+  font-size:11px;font-weight:600;text-align:center;
+  transition:background .2s,opacity .2s;
+}
+.btn-send-reply:hover{background:var(--blue2)}
+.btn-send-reply:disabled{opacity:.45;cursor:not-allowed}
+
+/* ─── TOAST ─── */
+#toast{position:fixed;bottom:24px;right:20px;z-index:999;background:var(--surf2);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;font-size:12px;font-weight:500;color:var(--text);box-shadow:0 6px 24px rgba(0,0,0,.35);transform:translateY(72px);opacity:0;transition:transform .3s var(--ease),opacity .3s;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 40px)}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.type-ok .toast-dot{background:var(--success)}
+#toast.type-err .toast-dot{background:var(--danger)}
+.toast-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:700px){
+  #app{grid-template-columns:1fr;grid-template-rows:50px 46px 1fr;grid-template-areas:&quot;topbar&quot; &quot;sidebar&quot; &quot;main&quot;}
+  #sidebar{flex-direction:row;align-items:center;border-right:none;border-bottom:1px solid var(--border);overflow-x:auto;overflow-y:hidden}
+  .sb-head{padding:8px 10px;white-space:nowrap}
+  #ch-list{display:flex;flex-direction:row;gap:6px;padding:4px 8px;overflow-x:auto;overflow-y:hidden;flex:1}
+  .ch-item{white-space:nowrap;margin-bottom:0}
+  .tb-brand{width:auto;border-right:none}
+  #main,#ch-view{overflow:hidden}
+  #cmt-scroll{overflow-y:auto;overflow-x:hidden;padding:14px}
+  .main-head{padding:12px 14px 10px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div id=&quot;toast&quot;&gt;&lt;span class=&quot;toast-dot&quot;&gt;&lt;/span&gt;&lt;span id=&quot;toast-msg&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+
+&lt;!-- ══ LOGIN ══ --&gt;
+&lt;div id=&quot;login-screen&quot; class=&quot;screen&quot;&gt;
+  &lt;div class=&quot;login-card&quot;&gt;
+    &lt;div class=&quot;login-logo&quot;&gt;✍&lt;/div&gt;
+    &lt;h1 class=&quot;login-title&quot;&gt;Author Panel&lt;/h1&gt;
+    &lt;p class=&quot;login-sub&quot;&gt;Solve Everything&lt;/p&gt;
+    &lt;label class=&quot;form-label&quot; for=&quot;sel-acct&quot;&gt;Akun&lt;/label&gt;
+    &lt;select class=&quot;form-input&quot; id=&quot;sel-acct&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;— Pilih akun —&lt;/option&gt;
+      &lt;option value=&quot;acc1&quot;&gt;Akun 1&lt;/option&gt;
+      &lt;option value=&quot;acc2&quot;&gt;Akun 2&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;label class=&quot;form-label&quot; for=&quot;inp-email&quot;&gt;Email&lt;/label&gt;
+    &lt;input class=&quot;form-input&quot; type=&quot;email&quot; id=&quot;inp-email&quot; placeholder=&quot;gamesanggara@gmail.com&quot; autocomplete=&quot;username&quot;&gt;
+    &lt;label class=&quot;form-label&quot; for=&quot;inp-pass&quot;&gt;Password&lt;/label&gt;
+    &lt;input class=&quot;form-input&quot; type=&quot;password&quot; id=&quot;inp-pass&quot; placeholder=&quot;Masukkan password...&quot;&gt;
+    &lt;button class=&quot;btn-primary&quot; id=&quot;btn-login&quot;&gt;Masuk&lt;/button&gt;
+    &lt;p class=&quot;login-err&quot; id=&quot;login-err&quot;&gt;&lt;/p&gt;
+    &lt;hr class=&quot;login-divider&quot;&gt;
+    &lt;p class=&quot;login-hint&quot;&gt;Login Firebase Auth — kata sandi tidak tersimpan di file ini.&lt;br&gt;Nama &amp;amp; badge dipilih setelah login.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ══ PROFILE MODAL ══ --&gt;
+&lt;div class=&quot;overlay hidden&quot; id=&quot;profile-overlay&quot;&gt;
+  &lt;div class=&quot;profile-card&quot;&gt;
+    &lt;h2 id=&quot;profile-modal-title&quot;&gt;Siapa kamu?&lt;/h2&gt;
+    &lt;p class=&quot;sub&quot; id=&quot;profile-modal-sub&quot;&gt;Pilih nama dan badge yang akan tampil di semua balasan komentar kamu.&lt;/p&gt;
+    &lt;label class=&quot;form-label&quot;&gt;Nama Tampilan&lt;/label&gt;
+    &lt;input class=&quot;form-input&quot; type=&quot;text&quot; id=&quot;profile-name&quot; placeholder=&quot;Nama yang terlihat publik...&quot; maxlength=&quot;40&quot;&gt;
+    &lt;label class=&quot;form-label&quot; style=&quot;margin-top:4px;margin-bottom:10px&quot;&gt;Badge Peran&lt;/label&gt;
+    &lt;div class=&quot;badge-picker&quot;&gt;
+      &lt;div class=&quot;badge-option&quot; id=&quot;opt-author&quot; onclick=&quot;pickRole(&#x27;Author&#x27;)&quot;&gt;
+        &lt;span class=&quot;badge badge-author&quot;&gt;Author&lt;/span&gt;
+        &lt;p&gt;Penulis utama cerita&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;badge-option&quot; id=&quot;opt-coauthor&quot; onclick=&quot;pickRole(&#x27;Co-Author&#x27;)&quot;&gt;
+        &lt;span class=&quot;badge badge-coauthor&quot;&gt;Co-Author&lt;/span&gt;
+        &lt;p&gt;Penulis pendamping&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;profile-actions&quot;&gt;
+      &lt;button class=&quot;btn-ghost&quot; id=&quot;profile-cancel-btn&quot;&gt;Batal&lt;/button&gt;
+      &lt;button class=&quot;btn-save&quot;  id=&quot;profile-save-btn&quot;&gt;Simpan Profil&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ══ ADD CHAPTER MODAL ══ --&gt;
+&lt;div class=&quot;overlay hidden&quot; id=&quot;chapter-overlay&quot;&gt;
+  &lt;div class=&quot;chapter-card&quot;&gt;
+    &lt;h2&gt;Tambah Bab Baru&lt;/h2&gt;
+    &lt;p class=&quot;sub&quot;&gt;Daftarkan bab agar bisa membalas komentarnya di sini.&lt;/p&gt;
+    &lt;label class=&quot;form-label&quot;&gt;Judul Bab&lt;/label&gt;
+    &lt;input class=&quot;form-input&quot; type=&quot;text&quot; id=&quot;ch-title&quot; placeholder=&quot;Bab 1 — Tiga Bayangan&quot; maxlength=&quot;80&quot;&gt;
+    &lt;label class=&quot;form-label&quot;&gt;Slug (path Firebase)&lt;/label&gt;
+    &lt;input class=&quot;form-input&quot; style=&quot;font-family:monospace&quot; type=&quot;text&quot; id=&quot;ch-slug&quot; placeholder=&quot;bab-1-tiga-bayangan&quot; maxlength=&quot;60&quot;&gt;
+    &lt;div class=&quot;hint-box&quot; id=&quot;ch-path-hint&quot;&gt;Path komentar: &lt;strong&gt;/{slug}/comments&lt;/strong&gt;&lt;/div&gt;
+    &lt;label class=&quot;form-label&quot;&gt;Urutan&lt;/label&gt;
+    &lt;input class=&quot;form-input&quot; style=&quot;width:90px&quot; type=&quot;number&quot; id=&quot;ch-order&quot; value=&quot;1&quot; min=&quot;0&quot; max=&quot;999&quot;&gt;
+    &lt;div class=&quot;modal-actions&quot;&gt;
+      &lt;button class=&quot;btn-ghost&quot; id=&quot;ch-cancel-btn&quot;&gt;Batal&lt;/button&gt;
+      &lt;button class=&quot;btn-save&quot;  id=&quot;ch-save-btn&quot;&gt;Simpan Bab&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ══ APP SHELL ══ --&gt;
+&lt;div id=&quot;app&quot; class=&quot;hidden&quot;&gt;
+  &lt;header id=&quot;topbar&quot;&gt;
+    &lt;div class=&quot;tb-brand&quot;&gt;
+      &lt;span class=&quot;tb-brand-icon&quot;&gt;📖&lt;/span&gt;
+      &lt;div class=&quot;tb-brand-text&quot;&gt;
+        &lt;span class=&quot;tb-brand-title&quot;&gt;Life After War&lt;/span&gt;
+        &lt;span class=&quot;tb-brand-sub&quot;&gt;Author Panel&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tb-spacer&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;tb-author&quot;&gt;
+      &lt;span class=&quot;tb-author-name&quot; id=&quot;tb-name&quot;&gt;—&lt;/span&gt;
+      &lt;span class=&quot;badge&quot; id=&quot;tb-badge&quot;&gt;&lt;/span&gt;
+      &lt;button class=&quot;tb-edit-btn&quot; id=&quot;tb-edit-btn&quot; title=&quot;Edit profil&quot;&gt;
+        &lt;svg width=&quot;11&quot; height=&quot;11&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot;&gt;
+          &lt;path d=&quot;M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7&quot;/&gt;
+          &lt;path d=&quot;M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z&quot;/&gt;
+        &lt;/svg&gt;
+        Edit Profil
+      &lt;/button&gt;
+      &lt;div class=&quot;tb-sep&quot;&gt;&lt;/div&gt;
+      &lt;button class=&quot;tb-logout&quot; id=&quot;btn-logout&quot;&gt;Keluar&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;aside id=&quot;sidebar&quot;&gt;
+    &lt;div class=&quot;sb-head&quot;&gt;
+      &lt;h3&gt;Bab&lt;/h3&gt;
+      &lt;button class=&quot;btn-add-ch&quot; id=&quot;btn-add-ch&quot; title=&quot;Tambah bab baru&quot;&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;ul id=&quot;ch-list&quot;&gt;&lt;/ul&gt;
+  &lt;/aside&gt;
+
+  &lt;main id=&quot;main&quot;&gt;
+    &lt;div class=&quot;main-placeholder&quot; id=&quot;main-placeholder&quot;&gt;
+      &lt;span class=&quot;ph-icon&quot;&gt;💬&lt;/span&gt;
+      &lt;p&gt;Pilih bab dari panel kiri&lt;br&gt;untuk melihat &amp;amp; membalas komentar.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;ch-view&quot; class=&quot;hidden&quot;&gt;
+      &lt;div class=&quot;main-head&quot;&gt;
+        &lt;div class=&quot;main-head-info&quot;&gt;
+          &lt;h2 id=&quot;view-title&quot;&gt;—&lt;/h2&gt;
+          &lt;div class=&quot;slug&quot; id=&quot;view-slug&quot;&gt;—&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;button class=&quot;btn-refresh&quot; id=&quot;btn-refresh&quot;&gt;
+          &lt;svg width=&quot;11&quot; height=&quot;11&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot;&gt;
+            &lt;polyline points=&quot;1 4 1 10 7 10&quot;/&gt;
+            &lt;path d=&quot;M3.51 15a9 9 0 1 0 .49-3.36&quot;/&gt;
+          &lt;/svg&gt;
+          Segarkan
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;cmt-scroll&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+/* ══ KONFIGURASI ══ */
+const API_KEY=&#x27;AIzaSyASdF1To8o9z_dkoyllGWIbwxJNzbJGgvM&#x27;;let idToken=null,refreshToken=localStorage.getItem(&#x27;law_refresh&#x27;)||null;
+const DB = &#x27;https://solve-everythings-default-rtdb.asia-southeast1.firebasedatabase.app&#x27;;
+
+let accountId=null,profile=null,chapters={},activeChId=null,activeSlug=null,pollTimer=null;
+
+function esc(s){return String(s).replace(/&amp;/g,&#x27;&amp;amp;&#x27;).replace(/&lt;/g,&#x27;&amp;lt;&#x27;).replace(/&gt;/g,&#x27;&amp;gt;&#x27;).replace(/&quot;/g,&#x27;&amp;quot;&#x27;)}
+function timeFmt(ts){return new Date(ts||Date.now()).toLocaleString(&#x27;id-ID&#x27;,{day:&#x27;numeric&#x27;,month:&#x27;short&#x27;,year:&#x27;numeric&#x27;,hour:&#x27;2-digit&#x27;,minute:&#x27;2-digit&#x27;})}
+function avatarBg(name){const p=[&#x27;#4b8cf0&#x27;,&#x27;#8b5cf6&#x27;,&#x27;#ec4899&#x27;,&#x27;#f59e0b&#x27;,&#x27;#10b981&#x27;,&#x27;#06b6d4&#x27;];let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))|0;return p[Math.abs(h)%p.length]}
+function slugify(s){return s.toLowerCase().normalize(&#x27;NFD&#x27;).replace(/[\u0300-\u036f]/g,&#x27;&#x27;).replace(/[^a-z0-9\s-]/g,&#x27;&#x27;).replace(/\s+/g,&#x27;-&#x27;).replace(/-+/g,&#x27;-&#x27;).trim()}
+function badgeClass(role){return role===&#x27;Author&#x27;?&#x27;badge-author&#x27;:&#x27;badge-coauthor&#x27;}
+function toast(msg,type=&#x27;ok&#x27;){const el=document.getElementById(&#x27;toast&#x27;);document.getElementById(&#x27;toast-msg&#x27;).textContent=msg;el.className=&#x27;show type-&#x27;+type;el.querySelector(&#x27;.toast-dot&#x27;).style.background=type===&#x27;ok&#x27;?&#x27;var(--success)&#x27;:&#x27;var(--danger)&#x27;;clearTimeout(el._t);el._t=setTimeout(()=&gt;el.classList.remove(&#x27;show&#x27;),3000)}
+
+async function fbGet(p){const r=await fetch(`${DB}${p}.json`);return r.json()}
+async function authQ(){if(!idToken&amp;&amp;refreshToken){const r=await fetch(&#x27;https://securetoken.googleapis.com/v1/token?key=&#x27;+API_KEY,{method:&#x27;POST&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;application/x-www-form-urlencoded&#x27;},body:&#x27;grant_type=refresh_token&amp;refresh_token=&#x27;+encodeURIComponent(refreshToken)});const d=await r.json();idToken=d.id_token||null;if(d.refresh_token){refreshToken=d.refresh_token;localStorage.setItem(&#x27;law_refresh&#x27;,refreshToken)}}return idToken?&#x27;?auth=&#x27;+encodeURIComponent(idToken):&#x27;&#x27;}
+async function fbPost(p,d){return fetch(`${DB}${p}.json`+await authQ(),{method:&#x27;POST&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},body:JSON.stringify(d)})}
+async function fbPut(p,d){return fetch(`${DB}${p}.json`+await authQ(),{method:&#x27;PUT&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},body:JSON.stringify(d)})}
+async function fbDel(p){return fetch(`${DB}${p}.json`+await authQ(),{method:&#x27;DELETE&#x27;})}
+
+/* ── AUTH ── */
+document.getElementById(&#x27;btn-login&#x27;).addEventListener(&#x27;click&#x27;,doLogin);
+document.getElementById(&#x27;inp-pass&#x27;).addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Enter&#x27;)doLogin()});
+async function doLogin(){
+  const acct=document.getElementById(&#x27;sel-acct&#x27;).value,email=document.getElementById(&#x27;inp-email&#x27;).value.trim(),pass=document.getElementById(&#x27;inp-pass&#x27;).value,err=document.getElementById(&#x27;login-err&#x27;);
+  err.textContent=&#x27;&#x27;;
+  if(!acct){err.textContent=&#x27;Pilih akun terlebih dahulu.&#x27;;return}
+  try{
+    const r=await fetch(&#x27;https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=&#x27;+API_KEY,{method:&#x27;POST&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},body:JSON.stringify({email,password:pass,returnSecureToken:true})});
+    const d=await r.json();
+    if(!r.ok||!d.idToken){err.textContent=&#x27;Email atau password salah.&#x27;;return}
+    idToken=d.idToken;refreshToken=d.refreshToken;localStorage.setItem(&#x27;law_refresh&#x27;,refreshToken);
+  }catch(e){err.textContent=&#x27;Gagal login. Periksa koneksi.&#x27;;return}
+  accountId=acct;sessionStorage.setItem(&#x27;law_acct&#x27;,acct);await afterLogin();
+}
+document.getElementById(&#x27;btn-logout&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+  clearInterval(pollTimer);accountId=null;profile=null;activeChId=null;activeSlug=null;
+  sessionStorage.removeItem(&#x27;law_acct&#x27;);localStorage.removeItem(&#x27;law_refresh&#x27;);idToken=null;refreshToken=null;
+  document.getElementById(&#x27;app&#x27;).classList.add(&#x27;hidden&#x27;);
+  document.getElementById(&#x27;login-screen&#x27;).classList.remove(&#x27;hidden&#x27;);
+  document.getElementById(&#x27;inp-pass&#x27;).value=&#x27;&#x27;;document.getElementById(&#x27;sel-acct&#x27;).value=&#x27;&#x27;;
+});
+(async function(){const s=sessionStorage.getItem(&#x27;law_acct&#x27;);if(s&amp;&amp;refreshToken){accountId=s;await afterLogin()}})();
+async function afterLogin(){try{profile=await fbGet(`/authors/${accountId}`)}catch(e){profile=null}if(!profile||!profile.name||!profile.role){openProfileModal(true)}else{showDashboard()}}
+
+/* ── PROFILE ── */
+let pickedRole=null;
+function openProfileModal(first=false){
+  document.getElementById(&#x27;profile-modal-title&#x27;).textContent=first?&#x27;Siapa kamu?&#x27;:&#x27;Edit Profil&#x27;;
+  document.getElementById(&#x27;profile-modal-sub&#x27;).textContent=first?&#x27;Pilih nama dan badge yang akan tampil di semua balasan komentar kamu.&#x27;:&#x27;Perbarui nama dan badge kamu.&#x27;;
+  if(profile){document.getElementById(&#x27;profile-name&#x27;).value=profile.name||&#x27;&#x27;;pickRole(profile.role||&#x27;Author&#x27;)}
+  else{document.getElementById(&#x27;profile-name&#x27;).value=&#x27;&#x27;;pickRole(null)}
+  document.getElementById(&#x27;profile-cancel-btn&#x27;).style.display=first?&#x27;none&#x27;:&#x27;&#x27;;
+  document.getElementById(&#x27;profile-overlay&#x27;).classList.remove(&#x27;hidden&#x27;);
+}
+function pickRole(r){pickedRole=r;document.getElementById(&#x27;opt-author&#x27;).className=&#x27;badge-option&#x27;+(r===&#x27;Author&#x27;?&#x27; selected-author&#x27;:&#x27;&#x27;);document.getElementById(&#x27;opt-coauthor&#x27;).className=&#x27;badge-option&#x27;+(r===&#x27;Co-Author&#x27;?&#x27; selected-coauthor&#x27;:&#x27;&#x27;)}
+document.getElementById(&#x27;profile-cancel-btn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;document.getElementById(&#x27;profile-overlay&#x27;).classList.add(&#x27;hidden&#x27;));
+document.getElementById(&#x27;tb-edit-btn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;openProfileModal(false));
+document.getElementById(&#x27;profile-save-btn&#x27;).addEventListener(&#x27;click&#x27;,async()=&gt;{
+  const name=document.getElementById(&#x27;profile-name&#x27;).value.trim();
+  if(!name){toast(&#x27;Masukkan nama tampilan!&#x27;,&#x27;err&#x27;);return}if(!pickedRole){toast(&#x27;Pilih badge peran!&#x27;,&#x27;err&#x27;);return}
+  profile={name,role:pickedRole,updatedAt:Date.now()};
+  try{await fbPut(`/authors/${accountId}`,profile);document.getElementById(&#x27;profile-overlay&#x27;).classList.add(&#x27;hidden&#x27;);showDashboard();toast(&#x27;Profil disimpan ✓&#x27;)}
+  catch(e){toast(&#x27;Gagal menyimpan profil.&#x27;,&#x27;err&#x27;)}
+});
+
+/* ── DASHBOARD ── */
+function showDashboard(){
+  document.getElementById(&#x27;login-screen&#x27;).classList.add(&#x27;hidden&#x27;);
+  document.getElementById(&#x27;app&#x27;).classList.remove(&#x27;hidden&#x27;);
+  document.getElementById(&#x27;tb-name&#x27;).textContent=profile.name||&#x27;—&#x27;;
+  const b=document.getElementById(&#x27;tb-badge&#x27;);b.className=&#x27;badge &#x27;+badgeClass(profile.role);b.innerHTML=&#x27;✦ &#x27;+(profile.role===&#x27;Author&#x27;?&#x27;Author&#x27;:&#x27;Co-Author&#x27;);
+  loadChapters();
+}
+
+/* ── CHAPTERS ── */
+document.getElementById(&#x27;btn-add-ch&#x27;).addEventListener(&#x27;click&#x27;,openChapterModal);
+document.getElementById(&#x27;ch-cancel-btn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;document.getElementById(&#x27;chapter-overlay&#x27;).classList.add(&#x27;hidden&#x27;));
+document.getElementById(&#x27;ch-save-btn&#x27;).addEventListener(&#x27;click&#x27;,saveChapter);
+document.getElementById(&#x27;ch-title&#x27;).addEventListener(&#x27;input&#x27;,e=&gt;{const s=slugify(e.target.value);document.getElementById(&#x27;ch-slug&#x27;).value=s;document.getElementById(&#x27;ch-path-hint&#x27;).innerHTML=`Path komentar: &lt;strong&gt;/${s||&#x27;{slug}&#x27;}/comments&lt;/strong&gt;`});
+document.getElementById(&#x27;ch-slug&#x27;).addEventListener(&#x27;input&#x27;,e=&gt;{document.getElementById(&#x27;ch-path-hint&#x27;).innerHTML=`Path komentar: &lt;strong&gt;/${e.target.value||&#x27;{slug}&#x27;}/comments&lt;/strong&gt;`});
+function openChapterModal(){document.getElementById(&#x27;ch-title&#x27;).value=&#x27;&#x27;;document.getElementById(&#x27;ch-slug&#x27;).value=&#x27;&#x27;;document.getElementById(&#x27;ch-order&#x27;).value=&#x27;1&#x27;;document.getElementById(&#x27;ch-path-hint&#x27;).innerHTML=&#x27;Path komentar: &lt;strong&gt;/{slug}/comments&lt;/strong&gt;&#x27;;document.getElementById(&#x27;chapter-overlay&#x27;).classList.remove(&#x27;hidden&#x27;);setTimeout(()=&gt;document.getElementById(&#x27;ch-title&#x27;).focus(),120)}
+async function saveChapter(){
+  const title=document.getElementById(&#x27;ch-title&#x27;).value.trim(),slug=document.getElementById(&#x27;ch-slug&#x27;).value.trim(),order=parseInt(document.getElementById(&#x27;ch-order&#x27;).value)||1;
+  if(!title||!slug){toast(&#x27;Isi judul dan slug!&#x27;,&#x27;err&#x27;);return}
+  if(!/^[a-z0-9-]+$/.test(slug)){toast(&#x27;Slug hanya huruf kecil, angka, dan -&#x27;,&#x27;err&#x27;);return}
+  if(Object.values(chapters).find(c=&gt;c.slug===slug)){toast(&#x27;Slug sudah dipakai!&#x27;,&#x27;err&#x27;);return}
+  try{await fbPost(&#x27;/chapters&#x27;,{title,slug,order,createdAt:Date.now()});document.getElementById(&#x27;chapter-overlay&#x27;).classList.add(&#x27;hidden&#x27;);await loadChapters();toast(&#x27;Bab ditambahkan ✓&#x27;)}
+  catch(e){toast(&#x27;Gagal menambahkan bab.&#x27;,&#x27;err&#x27;)}
+}
+async function loadChapters(){
+  try{
+    const data=await fbGet(&#x27;/chapters&#x27;);chapters=data||{};
+    if(!Object.keys(chapters).length){await fbPost(&#x27;/chapters&#x27;,{title:&#x27;Prolog — Bayi di Sungai&#x27;,slug:&#x27;bayi-di-sungai&#x27;,order:0,createdAt:Date.now()});chapters=(await fbGet(&#x27;/chapters&#x27;))||{}}
+    renderChapters();
+  }catch(e){console.error(e)}
+}
+function renderChapters(){
+  const ul=document.getElementById(&#x27;ch-list&#x27;);
+  const sorted=Object.entries(chapters).sort((a,b)=&gt;(a[1].order||0)-(b[1].order||0));
+  if(!sorted.length){ul.innerHTML=&#x27;&lt;li class=&quot;sb-empty&quot;&gt;Belum ada bab.&lt;br&gt;Klik + untuk menambahkan.&lt;/li&gt;&#x27;;return}
+  ul.innerHTML=sorted.map(([id,ch])=&gt;`&lt;li class=&quot;ch-item${activeChId===id?&#x27; active&#x27;:&#x27;&#x27;}&quot; data-id=&quot;${id}&quot; data-slug=&quot;${esc(ch.slug)}&quot;&gt;&lt;span class=&quot;ch-order&quot;&gt;${ch.order===0?&#x27;P&#x27;:ch.order}&lt;/span&gt;&lt;span class=&quot;ch-name&quot;&gt;${esc(ch.title)}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;);
+  ul.querySelectorAll(&#x27;.ch-item&#x27;).forEach(li=&gt;li.addEventListener(&#x27;click&#x27;,()=&gt;selectChapter(li.dataset.id,chapters[li.dataset.id])));
+}
+function selectChapter(id,ch){
+  activeChId=id;activeSlug=ch.slug;
+  document.querySelectorAll(&#x27;.ch-item&#x27;).forEach(li=&gt;li.classList.toggle(&#x27;active&#x27;,li.dataset.id===id));
+  document.getElementById(&#x27;main-placeholder&#x27;).classList.add(&#x27;hidden&#x27;);
+  document.getElementById(&#x27;ch-view&#x27;).classList.remove(&#x27;hidden&#x27;);
+  document.getElementById(&#x27;view-title&#x27;).textContent=ch.title;
+  document.getElementById(&#x27;view-slug&#x27;).textContent=`/${ch.slug}/comments`;
+  clearInterval(pollTimer);loadComments(ch.slug);pollTimer=setInterval(()=&gt;loadComments(ch.slug),8000);
+}
+document.getElementById(&#x27;btn-refresh&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(activeSlug)loadComments(activeSlug)});
+
+/* ── COMMENTS ── */
+async function loadComments(slug){
+  const el=document.getElementById(&#x27;cmt-scroll&#x27;);
+  if(!el.children.length)el.innerHTML=&#x27;&lt;div class=&quot;loading-pulse&quot;&gt;Memuat komentar&lt;/div&gt;&#x27;;
+  try{renderComments(await fbGet(`/${slug}/comments`)||{},slug)}
+  catch(e){el.innerHTML=&#x27;&lt;div class=&quot;cmt-empty-dash&quot;&gt;Gagal memuat komentar.&lt;/div&gt;&#x27;}
+}
+function renderComments(data,slug){
+  const el=document.getElementById(&#x27;cmt-scroll&#x27;);
+  if(!data||!Object.keys(data).length){el.innerHTML=&#x27;&lt;div class=&quot;cmt-empty-dash&quot;&gt;Belum ada komentar untuk bab ini.&lt;br&gt;Komentar pembaca akan muncul di sini secara real-time.&lt;/div&gt;&#x27;;return}
+  const open=new Set([...el.querySelectorAll(&#x27;.reply-form:not(.hidden)&#x27;)].map(f=&gt;f.dataset.cmtId));
+  el.innerHTML=&#x27;&#x27;;
+  Object.entries(data).sort((a,b)=&gt;(a[1].ts||0)-(b[1].ts||0)).forEach(([id,c])=&gt;el.appendChild(buildCard(id,c,slug,open.has(id))));
+}
+function buildCard(id,c,slug,keepOpen){
+  const hasReplies=c.replies&amp;&amp;Object.keys(c.replies).length&gt;0;
+  const div=document.createElement(&#x27;div&#x27;);div.className=&#x27;cmt-card&#x27;;
+  let rHtml=&#x27;&#x27;;
+  if(c.replies){
+    const rs=Object.entries(c.replies).sort((a,b)=&gt;(a[1].ts||0)-(b[1].ts||0));
+    rHtml=`&lt;div class=&quot;replies-wrap&quot;&gt;${rs.map(([rid,r])=&gt;`&lt;div class=&quot;reply-card ${r.authorRole===&#x27;Author&#x27;?&#x27;role-author&#x27;:&#x27;role-coauthor&#x27;}&quot;&gt;&lt;div class=&quot;reply-header&quot;&gt;&lt;span class=&quot;reply-author-name&quot;&gt;${esc(r.authorName||&#x27;Author&#x27;)}&lt;/span&gt;&lt;span class=&quot;badge ${badgeClass(r.authorRole||&#x27;Author&#x27;)}&quot;&gt;✦ ${esc(r.authorRole||&#x27;Author&#x27;)}&lt;/span&gt;&lt;span class=&quot;reply-time&quot;&gt;${timeFmt(r.ts)}&lt;/span&gt;&lt;button class=&quot;btn-del-reply&quot; data-cmt=&quot;${id}&quot; data-rid=&quot;${rid}&quot;&gt;🗑&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;reply-text&quot;&gt;${esc(r.text||&#x27;&#x27;)}&lt;/p&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
+  }
+  div.innerHTML=`
+    &lt;div class=&quot;cmt-head-row&quot;&gt;
+      &lt;div class=&quot;cmt-avatar&quot; style=&quot;background:${avatarBg(c.name||&#x27;?&#x27;)}&quot;&gt;${(c.name||&#x27;?&#x27;)[0].toUpperCase()}&lt;/div&gt;
+      &lt;div style=&quot;flex:1;min-width:0&quot;&gt;&lt;div class=&quot;cmt-reader-name&quot;&gt;${esc(c.name||&#x27;Anonim&#x27;)}&lt;/div&gt;&lt;div class=&quot;cmt-time&quot;&gt;${timeFmt(c.ts)}&lt;/div&gt;&lt;/div&gt;
+      ${hasReplies?&#x27;&lt;span class=&quot;replied-tag&quot;&gt;✓ Dibalas&lt;/span&gt;&#x27;:&#x27;&#x27;}
+      &lt;button class=&quot;btn-del-cmt&quot; data-cmt=&quot;${id}&quot; title=&quot;Hapus&quot;&gt;✕&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;cmt-text&quot;&gt;${esc(c.text||&#x27;&#x27;)}&lt;/div&gt;
+    ${rHtml}
+    &lt;div class=&quot;cmt-footer&quot;&gt;&lt;button class=&quot;btn-reply${keepOpen?&#x27; active&#x27;:&#x27;&#x27;}&quot; data-cmt=&quot;${id}&quot;&gt;${hasReplies?&#x27;Balas Lagi&#x27;:&#x27;Balas&#x27;}&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;reply-form${keepOpen?&#x27;&#x27;:&#x27; hidden&#x27;}&quot; data-cmt-id=&quot;${id}&quot;&gt;
+      &lt;div class=&quot;reply-author-preview&quot;&gt;Membalas sebagai: &lt;strong&gt;${esc(profile.name)}&lt;/strong&gt;&amp;nbsp;&lt;span class=&quot;badge ${badgeClass(profile.role)}&quot; style=&quot;font-size:9px;padding:2px 9px&quot;&gt;✦ ${esc(profile.role)}&lt;/span&gt;&lt;/div&gt;
+      &lt;textarea data-cmt=&quot;${id}&quot; placeholder=&quot;Tulis balasan...&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;
+      &lt;div class=&quot;reply-form-btns&quot;&gt;
+        &lt;button class=&quot;btn-cancel-reply&quot; data-cmt=&quot;${id}&quot;&gt;Batal&lt;/button&gt;
+        &lt;button class=&quot;btn-send-reply&quot;   data-cmt=&quot;${id}&quot;&gt;Kirim Balasan&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;`;
+  div.querySelector(&#x27;.btn-reply&#x27;).addEventListener(&#x27;click&#x27;,function(){const f=div.querySelector(&#x27;.reply-form&#x27;),opening=f.classList.contains(&#x27;hidden&#x27;);f.classList.toggle(&#x27;hidden&#x27;,!opening);this.classList.toggle(&#x27;active&#x27;,opening);if(opening)f.querySelector(&#x27;textarea&#x27;).focus()});
+  div.querySelector(&#x27;.btn-cancel-reply&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{div.querySelector(&#x27;.reply-form&#x27;).classList.add(&#x27;hidden&#x27;);div.querySelector(&#x27;.btn-reply&#x27;).classList.remove(&#x27;active&#x27;)});
+  div.querySelector(&#x27;.btn-send-reply&#x27;).addEventListener(&#x27;click&#x27;,async function(){
+    const ta=div.querySelector(`textarea[data-cmt=&quot;${id}&quot;]`),text=ta.value.trim();
+    if(!text)return;this.disabled=true;this.textContent=&#x27;Mengirim...&#x27;;
+    try{
+      await fbPost(`/${slug}/comments/${id}/replies`,{authorName:profile.name,authorRole:profile.role,authorId:accountId,text,ts:Date.now()});
+      ta.value=&#x27;&#x27;;div.querySelector(&#x27;.reply-form&#x27;).classList.add(&#x27;hidden&#x27;);div.querySelector(&#x27;.btn-reply&#x27;).classList.remove(&#x27;active&#x27;);
+      await loadComments(slug);toast(&#x27;Balasan terkirim ✓&#x27;);
+    }catch(e){toast(&#x27;Gagal mengirim.&#x27;,&#x27;err&#x27;)}
+    finally{this.disabled=false;this.textContent=&#x27;Kirim Balasan&#x27;}
+  });
+  div.querySelectorAll(&#x27;.btn-del-reply&#x27;).forEach(btn=&gt;btn.addEventListener(&#x27;click&#x27;,async function(){if(!confirm(&#x27;Hapus balasan ini?&#x27;))return;try{await fbDel(`/${slug}/comments/${this.dataset.cmt}/replies/${this.dataset.rid}`);await loadComments(slug);toast(&#x27;Balasan dihapus.&#x27;)}catch(e){toast(&#x27;Gagal menghapus.&#x27;,&#x27;err&#x27;)}}));
+  div.querySelector(&#x27;.btn-del-cmt&#x27;).addEventListener(&#x27;click&#x27;,async function(){if(!confirm(&#x27;Hapus komentar ini? Semua balasannya ikut terhapus.&#x27;))return;try{await fbDel(`/${slug}/comments/${this.dataset.cmt}`);await loadComments(slug);toast(&#x27;Komentar dihapus.&#x27;)}catch(e){toast(&#x27;Gagal menghapus.&#x27;,&#x27;err&#x27;)}});
+  return div;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe><iframe id="f-ev" title="Komentar Evelyn" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;/&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1.0&quot;/&gt;
+  &lt;title&gt;Author Panel - Evelyn: Game Journey&lt;/title&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Cinzel:wght@400;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;/&gt;
+  &lt;script src=&quot;https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js&quot;&gt;&lt;/script&gt;
+  &lt;style&gt;
+    :root{--bg:#FDFCF8;--bw:#F7F3EB;--tx:#1A1A1C;--tm:#6A6360;--tf:#ABA49E;--ac:#7D5C3A;--al:#C09A68;--bd:#E8E0D0;--aucl:#3A6B3A;--aubg:#EDF5ED;--cocl:#3A5A7A;--cobg:#EDF2F8;--dg:#C0715A;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--tx);font-family:&quot;EB Garamond&quot;,serif;font-size:17px;line-height:1.7;min-height:100vh}
+    #lock{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999}
+    .lbox{text-align:center;width:340px;padding:48px 40px;border:1px solid var(--bd);border-radius:12px}
+    .ley{font-family:&quot;Cinzel&quot;,serif;font-size:10px;letter-spacing:.25em;color:var(--tf);text-transform:uppercase;margin-bottom:8px}
+    .lt{font-family:&quot;Cormorant Garamond&quot;,serif;font-size:28px;font-weight:300;color:var(--tx);margin-bottom:6px}
+    .ls{font-family:&quot;EB Garamond&quot;,serif;font-size:14px;font-style:italic;color:var(--tm);margin-bottom:28px}
+    .li{width:100%;background:var(--bw);border:1px solid var(--bd);border-radius:6px;padding:10px 14px;font-family:&quot;EB Garamond&quot;,serif;font-size:16px;color:var(--tx);outline:none;text-align:center;letter-spacing:.1em;margin-bottom:12px;transition:border-color .2s}
+    .li:focus{border-color:var(--al)}
+    .lb{width:100%;background:var(--ac);color:#fff;border:none;border-radius:6px;padding:10px;font-family:&quot;Cinzel&quot;,serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+    .lb:hover{background:#6A4E30}
+    .le{font-size:13px;font-style:italic;color:var(--dg);margin-top:10px;min-height:18px;font-family:&quot;EB Garamond&quot;,serif}
+    #panel{display:none}
+    .pnav{background:var(--ac);color:#fff;padding:13px 28px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+    .pbrand{font-family:&quot;Cinzel&quot;,serif;font-size:11px;font-weight:600;letter-spacing:.22em;flex:1}
+    .pbadge{background:rgba(255,255,255,.18);border-radius:20px;padding:3px 12px;font-family:&quot;EB Garamond&quot;,serif;font-size:13px;font-style:italic}
+    .blogout{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:5px;padding:5px 14px;font-family:&quot;Cinzel&quot;,serif;font-size:9px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+    .blogout:hover{background:rgba(255,255,255,.25)}
+    .pbody{max-width:780px;margin:0 auto;padding:28px 28px 80px}
+
+    /* Author bar */
+    .abar{background:var(--bw);border:1px solid var(--bd);border-radius:10px;padding:16px 20px;margin-bottom:24px}
+    .abar-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .abar-lbl{font-family:&quot;Cinzel&quot;,serif;font-size:10px;letter-spacing:.18em;color:var(--tm);text-transform:uppercase;white-space:nowrap}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--bd);border-radius:30px;padding:7px 16px;cursor:pointer;transition:border-color .2s,background .2s;user-select:none}
+    .chip:hover{border-color:var(--al)}
+    .chip.sel-au{background:var(--aubg);border-color:var(--aucl)}
+    .chip.sel-co{background:var(--cobg);border-color:var(--cocl)}
+    .cdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .cdot.au{background:var(--aucl)}
+    .cdot.co{background:var(--cocl)}
+    .cname{font-family:&quot;Cinzel&quot;,serif;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--tx)}
+    .crole{font-family:&quot;EB Garamond&quot;,serif;font-size:12px;font-style:italic;color:var(--tf)}
+    .ccheck{font-size:12px;margin-left:2px;display:none}
+    .abar-hint{font-family:&quot;EB Garamond&quot;,serif;font-size:13px;font-style:italic;color:var(--tf)}
+    .abar-hint span{color:var(--al)}
+
+    /* Tabs */
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid var(--bd);padding-bottom:0}
+    .tab{font-family:&quot;Cinzel&quot;,serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:10px 18px;border:none;background:none;cursor:pointer;color:var(--tf);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+    .tab:hover{color:var(--ac)}
+    .tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+
+    /* Stats */
+    .srow{display:flex;gap:12px;margin-bottom:24px}
+    .sc{flex:1;background:var(--bw);border:1px solid var(--bd);border-radius:8px;padding:14px;text-align:center}
+    .sn{font-family:&quot;Cormorant Garamond&quot;,serif;font-size:30px;font-weight:500;color:var(--ac)}
+    .sl{font-family:&quot;Cinzel&quot;,serif;font-size:9px;letter-spacing:.14em;color:var(--tf);text-transform:uppercase;margin-top:2px}
+
+    /* Comment card */
+    .cc{border:1px solid var(--bd);border-radius:10px;margin-bottom:14px;overflow:hidden;background:var(--bg)}
+    .cch{display:flex;align-items:flex-start;gap:14px;padding:16px 18px}
+    .cca{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--bw);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-family:&quot;Cormorant Garamond&quot;,serif;font-size:16px;font-weight:500;color:var(--ac);text-transform:uppercase}
+    .ccb{flex:1}
+    .ccm{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+    .ccn{font-family:&quot;Cinzel&quot;,serif;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--tx)}
+    .cct{font-family:&quot;EB Garamond&quot;,serif;font-size:12px;color:var(--tf);font-style:italic}
+    .cctag{font-family:&quot;Cinzel&quot;,serif;font-size:8.5px;letter-spacing:.12em;color:var(--al);background:var(--bw);border:1px solid var(--bd);border-radius:10px;padding:1px 8px;text-transform:uppercase}
+    .cctx{font-family:&quot;EB Garamond&quot;,serif;font-size:16px;line-height:1.6;color:var(--tm)}
+    .cca2{padding:4px 18px 10px;display:flex;gap:8px;align-items:center}
+    .btog{font-family:&quot;Cinzel&quot;,serif;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ac);background:none;border:1px solid var(--bd);border-radius:5px;padding:5px 14px;cursor:pointer;transition:background .15s,color .15s}
+    .btog:hover{background:var(--ac);color:#fff}
+    .bdel{font-family:&quot;Cinzel&quot;,serif;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dg);background:none;border:1px solid transparent;border-radius:5px;padding:5px 10px;cursor:pointer;opacity:.7;transition:opacity .15s,border-color .15s}
+    .bdel:hover{opacity:1;border-color:var(--dg)}
+
+    /* Replies */
+    .rlist{border-top:1px solid var(--bd)}
+    .ri{display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.05);align-items:flex-start}
+    .ri:last-child{border-bottom:none}
+    .rav{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:&quot;Cinzel&quot;,serif;font-size:9px;color:#fff;font-weight:600}
+    .rav.au{background:var(--aucl)}.rav.co{background:var(--cocl)}
+    .rb{flex:1}
+    .rm{display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+    .bau{font-family:&quot;Cinzel&quot;,serif;font-size:8.5px;letter-spacing:.12em;color:#fff;background:var(--aucl);border-radius:10px;padding:1px 8px;text-transform:uppercase}
+    .bco{font-family:&quot;Cinzel&quot;,serif;font-size:8.5px;letter-spacing:.12em;color:#fff;background:var(--cocl);border-radius:10px;padding:1px 8px;text-transform:uppercase}
+    .rname{font-family:&quot;Cinzel&quot;,serif;font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--tx)}
+    .rtime{font-family:&quot;EB Garamond&quot;,serif;font-size:12px;color:var(--tf);font-style:italic}
+    .rtx{font-family:&quot;EB Garamond&quot;,serif;font-size:15px;line-height:1.6;color:var(--tm)}
+    .drl{font-family:&quot;Cinzel&quot;,serif;font-size:8px;letter-spacing:.08em;color:var(--dg);background:none;border:none;cursor:pointer;padding:2px 4px;opacity:.55;margin-left:auto}
+    .drl:hover{opacity:1}
+
+    /* Reply form */
+    .rform{display:none;padding:14px 18px;background:var(--bw);border-top:1px solid var(--bd)}
+    .rform.open{display:block}
+    .sai{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:8px 12px;background:var(--bg);border:1px solid var(--bd);border-radius:6px}
+    .saidot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .saitx{font-family:&quot;EB Garamond&quot;,serif;font-size:14px;color:var(--tm)}
+    .saitx strong{font-family:&quot;Cinzel&quot;,serif;font-size:11px;letter-spacing:.08em;color:var(--tx)}
+    .saibadge{font-family:&quot;Cinzel&quot;,serif;font-size:8px;letter-spacing:.12em;color:#fff;border-radius:10px;padding:1px 8px;text-transform:uppercase}
+    .nawarn{font-family:&quot;EB Garamond&quot;,serif;font-size:13px;font-style:italic;color:var(--dg);margin-bottom:10px}
+    .rform textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:10px 14px;font-family:&quot;EB Garamond&quot;,serif;font-size:15px;color:var(--tx);outline:none;resize:none;min-height:72px;transition:border-color .2s}
+    .rform textarea:focus{border-color:var(--al)}
+    .rff{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+    .bcanc{font-family:&quot;Cinzel&quot;,serif;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--tf);background:none;border:1px solid var(--bd);border-radius:5px;padding:6px 14px;cursor:pointer}
+    .bsend{font-family:&quot;Cinzel&quot;,serif;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#fff;background:var(--aucl);border:none;border-radius:5px;padding:6px 16px;cursor:pointer;transition:background .2s}
+    .bsend:hover{background:#2a5a2a}.bsend:disabled{background:var(--tf);cursor:not-allowed}
+    .smsg{text-align:center;padding:40px;font-family:&quot;EB Garamond&quot;,serif;font-size:15px;font-style:italic;color:var(--tf)}
+    @media(max-width:560px){.pbody{padding:16px 14px 60px}.srow{gap:8px}.abar-top{flex-direction:column;align-items:flex-start}}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div id=&quot;lock&quot;&gt;
+  &lt;div class=&quot;lbox&quot;&gt;
+    &lt;p class=&quot;ley&quot;&gt;Evelyn: Game Journey&lt;/p&gt;
+    &lt;p class=&quot;lt&quot;&gt;Author Panel&lt;/p&gt;
+    &lt;p class=&quot;ls&quot;&gt;Halaman khusus penulis&lt;/p&gt;
+    &lt;input type=&quot;email&quot; class=&quot;li&quot; id=&quot;ei&quot; placeholder=&quot;Email...&quot; value=&quot;gamesanggara@gmail.com&quot;/&gt;&lt;input type=&quot;password&quot; class=&quot;li&quot; id=&quot;pi&quot; placeholder=&quot;Password...&quot;/&gt;
+    &lt;button class=&quot;lb&quot; id=&quot;pb&quot;&gt;Masuk&lt;/button&gt;
+    &lt;p class=&quot;le&quot; id=&quot;pe&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;panel&quot;&gt;
+  &lt;nav class=&quot;pnav&quot;&gt;
+    &lt;span class=&quot;pbrand&quot;&gt;Evelyn: Game Journey&lt;/span&gt;
+    &lt;span class=&quot;pbadge&quot;&gt;Author Panel&lt;/span&gt;
+    &lt;button class=&quot;blogout&quot; id=&quot;blo&quot;&gt;Keluar&lt;/button&gt;
+  &lt;/nav&gt;
+  &lt;div class=&quot;pbody&quot;&gt;
+    &lt;div class=&quot;abar&quot;&gt;
+      &lt;div class=&quot;abar-top&quot;&gt;
+        &lt;span class=&quot;abar-lbl&quot;&gt;Balas sebagai&lt;/span&gt;
+        &lt;div class=&quot;chips&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;abar-hint&quot; id=&quot;ahint&quot;&gt;Pilih nama penulismu di atas sebelum membalas komentar.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs&quot; id=&quot;tabs&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;srow&quot;&gt;
+      &lt;div class=&quot;sc&quot;&gt;&lt;div class=&quot;sn&quot; id=&quot;st&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;sl&quot;&gt;Komentar&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;sc&quot;&gt;&lt;div class=&quot;sn&quot; id=&quot;sr&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;sl&quot;&gt;Dibalas&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;sc&quot;&gt;&lt;div class=&quot;sn&quot; id=&quot;sp&quot;&gt;-&lt;/div&gt;&lt;div class=&quot;sl&quot;&gt;Belum Dibalas&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;con&quot;&gt;&lt;p class=&quot;smsg&quot;&gt;Memuat...&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  /* ==================================================
+   *  KONFIGURASI  -  sesuaikan sebelum digunakan
+   * ================================================== */
+
+  
+  // Daftar penulis (role: &quot;Author&quot; atau &quot;Co-Author&quot;)
+  var AUTHORS = [
+    { name: &quot;Anggara&quot;,    role: &quot;Author&quot;    },
+    { name: &quot;Kyliaa&quot;, role: &quot;Co-Author&quot; },
+    { name: &quot;Kyliaa&quot;, role: &quot;Author&quot;    }, 
+    { name: &quot;Anggara&quot;, role: &quot;Co-Author&quot; }, 
+    // { name: &quot;Penulis Lain&quot;, role: &quot;Co-Author&quot; },
+  ];
+
+  // Daftar bab (tambah setiap ada bab baru)
+  var CHAPS = [
+    { id:&quot;prolog&quot;, label:&quot;Prolog&quot; },
+       { id:&quot;bab-1&quot;,  label:&quot;Bab 1&quot;  },
+        { id:&quot;bab-2&quot;,  label:&quot;Bab 2&quot;  }, 
+        { id:&quot;bab-3&quot;,  label:&quot;Bab 3&quot;  }, 
+        { id:&quot;bab-4&quot;,  label:&quot;Bab 4&quot;  },
+        { id:&quot;bab-5&quot;,  label:&quot;Bab 5&quot;  }, 
+  ];
+
+  var FB_URL = &quot;https://novel-evelyn-journeys-default-rtdb.firebaseio.com&quot;;
+  /* ================================================== */
+
+  firebase.initializeApp({ apiKey:&#x27;AIzaSyAvVsu0KCN6I4G7h3LsESWaK4sTV46-tGw&#x27;, authDomain:&#x27;novel-evelyn-journeys.firebaseapp.com&#x27;, databaseURL: FB_URL });
+  var DB = firebase.database();
+  var selIdx = -1, curChap = CHAPS[0].id, offFn = null;
+
+  function esc(s){ return String(s).replace(/&amp;/g,&quot;&amp;amp;&quot;).replace(/&lt;/g,&quot;&amp;lt;&quot;).replace(/&gt;/g,&quot;&amp;gt;&quot;); }
+  function av(n){ n=(n||&quot;&quot;).trim(); return(!n||n===&quot;Anonim&quot;)?&quot;?&quot;:n[0].toUpperCase(); }
+  function rt(ts){
+    if(!ts)return&quot;baru saja&quot;;
+    var d=Date.now()-ts,m=Math.floor(d/6e4),h=Math.floor(d/36e5),dy=Math.floor(d/864e5);
+    if(m&lt;1)return&quot;baru saja&quot;; if(m&lt;60)return m+&quot;m lalu&quot;;
+    if(h&lt;24)return h+&quot;j lalu&quot;; if(dy&lt;30)return dy+&quot;h lalu&quot;;
+    return new Date(ts).toLocaleDateString(&quot;id-ID&quot;,{day:&quot;numeric&quot;,month:&quot;short&quot;,year:&quot;numeric&quot;});
+  }
+  function rc(role){ return role===&quot;Author&quot;?&quot;au&quot;:&quot;co&quot;; }
+  function bc(role){ return role===&quot;Author&quot;?&quot;bau&quot;:&quot;bco&quot;; }
+
+  /* Auth */
+  function tryLogin(){
+    var em=document.getElementById(&quot;ei&quot;).value.trim(),pw=document.getElementById(&quot;pi&quot;).value;
+    firebase.auth().signInWithEmailAndPassword(em,pw).then(function(){
+      document.getElementById(&quot;lock&quot;).style.display=&quot;none&quot;;
+      document.getElementById(&quot;panel&quot;).style.display=&quot;block&quot;;
+      init();
+    }).catch(function(){document.getElementById(&quot;pe&quot;).textContent=&quot;Email atau password salah.&quot;;document.getElementById(&quot;pi&quot;).value=&quot;&quot;;});
+  }
+  document.getElementById(&quot;pb&quot;).addEventListener(&quot;click&quot;,tryLogin);
+  document.getElementById(&quot;pi&quot;).addEventListener(&quot;keydown&quot;,function(e){if(e.key===&quot;Enter&quot;)tryLogin();});
+  document.getElementById(&quot;blo&quot;).addEventListener(&quot;click&quot;,function(){location.reload();});
+
+  /* Author chips */
+  function buildChips(){
+    var w=document.getElementById(&quot;chips&quot;); w.innerHTML=&quot;&quot;;
+    AUTHORS.forEach(function(au,i){
+      var c=document.createElement(&quot;div&quot;); c.className=&quot;chip&quot;;
+      c.innerHTML=&#x27;&lt;span class=&quot;cdot &#x27;+rc(au.role)+&#x27;&quot;&gt;&lt;/span&gt;&lt;span class=&quot;cname&quot;&gt;&#x27;+esc(au.name)+&#x27;&lt;/span&gt;&lt;span class=&quot;crole&quot;&gt;&#x27;+esc(au.role)+&#x27;&lt;/span&gt;&lt;span class=&quot;ccheck&quot;&gt;&amp;#10003;&lt;/span&gt;&#x27;;
+      c.addEventListener(&quot;click&quot;,function(){
+        document.querySelectorAll(&quot;.chip&quot;).forEach(function(x){x.className=&quot;chip&quot;;x.querySelector(&quot;.ccheck&quot;).style.display=&quot;none&quot;;});
+        selIdx=i; c.className=&quot;chip sel-&quot;+rc(au.role); c.querySelector(&quot;.ccheck&quot;).style.display=&quot;&quot;;
+        document.getElementById(&quot;ahint&quot;).innerHTML=&quot;Membalas sebagai &lt;span&gt;&quot;+esc(au.name)+&quot;&lt;/span&gt; (&quot;+esc(au.role)+&quot;)&quot;;
+      });
+      w.appendChild(c);
+    });
+  }
+
+  /* Tabs */
+  function buildTabs(){
+    var w=document.getElementById(&quot;tabs&quot;); w.innerHTML=&quot;&quot;;
+    CHAPS.forEach(function(ch){
+      var b=document.createElement(&quot;button&quot;); b.className=&quot;tab&quot;+(ch.id===curChap?&quot; on&quot;:&quot;&quot;); b.textContent=ch.label;
+      b.addEventListener(&quot;click&quot;,function(){
+        curChap=ch.id;
+        document.querySelectorAll(&quot;.tab&quot;).forEach(function(x){x.classList.remove(&quot;on&quot;);});
+        b.classList.add(&quot;on&quot;); loadChap(ch.id);
+      });
+      w.appendChild(b);
+    });
+  }
+
+  /* Load chapter */
+  function loadChap(id){
+    if(offFn)offFn();
+    var con=document.getElementById(&quot;con&quot;); con.innerHTML=&#x27;&lt;p class=&quot;smsg&quot;&gt;Memuat...&lt;/p&gt;&#x27;;
+    var ref=DB.ref(&quot;komentar/&quot;+id);
+    var fn=ref.orderByChild(&quot;timestamp&quot;).on(&quot;value&quot;,function(snap){ render(snap,id,con); });
+    offFn=function(){ref.off(&quot;value&quot;,fn);};
+  }
+
+  function render(snap,cid,con){
+    con.innerHTML=&quot;&quot;;
+    if(!snap.exists()){
+      con.innerHTML=&#x27;&lt;p class=&quot;smsg&quot;&gt;Belum ada komentar.&lt;/p&gt;&#x27;;
+      ss(0,0,0); return;
+    }
+    var arr=[]; snap.forEach(function(c){arr.push({k:c.key,v:c.val()});});
+    arr.reverse();
+    var tot=arr.length,rep=0;
+    arr.forEach(function(item){
+      if(item.v.replies&amp;&amp;Object.keys(item.v.replies).length&gt;0)rep++;
+      con.appendChild(mkCard(item.k,item.v,cid));
+    });
+    ss(tot,rep,tot-rep);
+  }
+  function ss(t,r,p){document.getElementById(&quot;st&quot;).textContent=t;document.getElementById(&quot;sr&quot;).textContent=r;document.getElementById(&quot;sp&quot;).textContent=p;}
+
+  /* Build card */
+  function mkCard(ck,c,cid){
+    var nm=c.name||&quot;Anonim&quot;;
+    var cl=(CHAPS.find(function(x){return x.id===cid;})||{label:cid}).label;
+    var hr=c.replies&amp;&amp;Object.keys(c.replies).length&gt;0;
+    var d=document.createElement(&quot;div&quot;); d.className=&quot;cc&quot;; d.id=&quot;cd-&quot;+ck;
+    d.innerHTML=
+      &#x27;&lt;div class=&quot;cch&quot;&gt;&lt;div class=&quot;cca&quot;&gt;&#x27;+av(nm)+&#x27;&lt;/div&gt;&lt;div class=&quot;ccb&quot;&gt;&#x27;+
+      &#x27;&lt;div class=&quot;ccm&quot;&gt;&lt;span class=&quot;ccn&quot;&gt;&#x27;+esc(nm)+&#x27;&lt;/span&gt;&lt;span class=&quot;cct&quot;&gt;&#x27;+rt(c.timestamp)+&#x27;&lt;/span&gt;&lt;span class=&quot;cctag&quot;&gt;&#x27;+esc(cl)+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;cctx&quot;&gt;&#x27;+esc(c.text)+&#x27;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;cca2&quot;&gt;&lt;button class=&quot;btog&quot;&gt;&#x27;+( hr?&quot;+ Balas Lagi&quot;:&quot;Balas&quot; )+&#x27;&lt;/button&gt;&lt;button class=&quot;bdel&quot;&gt;Hapus&lt;/button&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;rlist&quot; id=&quot;rl-&#x27;+ck+&#x27;&quot;&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;rform&quot; id=&quot;rf-&#x27;+ck+&#x27;&quot;&gt;&lt;div id=&quot;si-&#x27;+ck+&#x27;&quot;&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;textarea id=&quot;tx-&#x27;+ck+&#x27;&quot; placeholder=&quot;Tulis balasan...&quot;&gt;&lt;/textarea&gt;&#x27;+
+      &#x27;&lt;div class=&quot;rff&quot;&gt;&lt;button class=&quot;bcanc&quot;&gt;Batal&lt;/button&gt;&lt;button class=&quot;bsend&quot;&gt;Kirim Balasan&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+
+    /* Existing replies */
+    var rl=d.querySelector(&quot;#rl-&quot;+ck);
+    if(c.replies){
+      Object.entries(c.replies).sort(function(a,b){return(a[1].timestamp||0)-(b[1].timestamp||0);}).forEach(function(e){
+        rl.appendChild(mkReply(ck,e[0],e[1],cid));
+      });
+    }
+
+    /* Events */
+    d.querySelector(&quot;.btog&quot;).addEventListener(&quot;click&quot;,function(){
+      var rf=d.querySelector(&quot;#rf-&quot;+ck);
+      var op=rf.classList.toggle(&quot;open&quot;);
+      if(op){updSAI(ck);d.querySelector(&quot;#tx-&quot;+ck).focus();}
+    });
+    d.querySelector(&quot;.bcanc&quot;).addEventListener(&quot;click&quot;,function(){d.querySelector(&quot;#rf-&quot;+ck).classList.remove(&quot;open&quot;);});
+    d.querySelector(&quot;.bsend&quot;).addEventListener(&quot;click&quot;,function(){doReply(d,ck,cid);});
+    d.querySelector(&quot;.bdel&quot;).addEventListener(&quot;click&quot;,function(){
+      if(!confirm(&quot;Hapus komentar dari &quot;+nm+&quot;?&quot;))return;
+      DB.ref(&quot;komentar/&quot;+cid+&quot;/&quot;+ck).remove();
+    });
+    return d;
+  }
+
+  /* Build reply row */
+  function mkReply(ck,rk,r,cid){
+    var role=r.authorRole||&quot;Author&quot;; var aname=r.authorName||&quot;Penulis&quot;;
+    var d=document.createElement(&quot;div&quot;); d.className=&quot;ri&quot;;
+    d.innerHTML=
+      &#x27;&lt;div class=&quot;rav &#x27;+rc(role)+&#x27;&quot;&gt;&#x27;+av(aname)+&#x27;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;rb&quot;&gt;&lt;div class=&quot;rm&quot;&gt;&lt;span class=&quot;&#x27;+bc(role)+&#x27;&quot;&gt;&#x27;+esc(role)+&#x27;&lt;/span&gt;&#x27;+
+      &#x27;&lt;span class=&quot;rname&quot;&gt;&#x27;+esc(aname)+&#x27;&lt;/span&gt;&lt;span class=&quot;rtime&quot;&gt;&#x27;+rt(r.timestamp)+&#x27;&lt;/span&gt;&#x27;+
+      &#x27;&lt;button class=&quot;drl&quot; data-ck=&quot;&#x27;+ck+&#x27;&quot; data-rk=&quot;&#x27;+rk+&#x27;&quot; data-cid=&quot;&#x27;+cid+&#x27;&quot;&gt;hapus&lt;/button&gt;&lt;/div&gt;&#x27;+
+      &#x27;&lt;div class=&quot;rtx&quot;&gt;&#x27;+esc(r.text)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
+    d.querySelector(&quot;.drl&quot;).addEventListener(&quot;click&quot;,function(){
+      if(!confirm(&quot;Hapus balasan ini?&quot;))return;
+      var b=d.querySelector(&quot;.drl&quot;);
+      DB.ref(&quot;komentar/&quot;+b.getAttribute(&quot;data-cid&quot;)+&quot;/&quot;+b.getAttribute(&quot;data-ck&quot;)+&quot;/replies/&quot;+b.getAttribute(&quot;data-rk&quot;)).remove();
+    });
+    return d;
+  }
+
+  /* Update selected-author info box */
+  function updSAI(ck){
+    var el=document.getElementById(&quot;si-&quot;+ck); if(!el)return;
+    if(selIdx&lt;0){el.innerHTML=&#x27;&lt;p class=&quot;nawarn&quot;&gt;Pilih nama penulismu di bagian atas terlebih dahulu.&lt;/p&gt;&#x27;;return;}
+    var au=AUTHORS[selIdx]; var r=rc(au.role);
+    var bgcol = au.role===&quot;Author&quot; ? &quot;var(--aucl)&quot; : &quot;var(--cocl)&quot;;
+    el.innerHTML=&#x27;&lt;div class=&quot;sai&quot;&gt;&lt;span class=&quot;saidot&quot; style=&quot;background:&#x27;+bgcol+&#x27;&quot;&gt;&lt;/span&gt;&#x27;+
+      &#x27;&lt;span class=&quot;saitx&quot;&gt;Membalas sebagai &lt;strong&gt;&#x27;+esc(au.name)+&#x27;&lt;/strong&gt;&lt;/span&gt;&#x27;+
+      &#x27;&lt;span class=&quot;saibadge&quot; style=&quot;background:&#x27;+bgcol+&#x27;&quot;&gt;&#x27;+esc(au.role)+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;;
+  }
+
+  /* Send reply */
+  function doReply(card,ck,cid){
+    if(selIdx&lt;0){updSAI(ck);card.querySelector(&quot;#rf-&quot;+ck).classList.add(&quot;open&quot;);return;}
+    var txt=card.querySelector(&quot;#tx-&quot;+ck).value.trim(); if(!txt)return;
+    var btn=card.querySelector(&quot;.bsend&quot;); btn.disabled=true; btn.textContent=&quot;Mengirim...&quot;;
+    var au=AUTHORS[selIdx];
+    DB.ref(&quot;komentar/&quot;+cid+&quot;/&quot;+ck+&quot;/replies&quot;).push({
+      text:au.role===&quot;Author&quot;?txt:txt, /* same — kept for clarity */
+      timestamp:firebase.database.ServerValue.TIMESTAMP,
+      isAuthor:true, authorName:au.name, authorRole:au.role
+    }).then(function(){
+      card.querySelector(&quot;#tx-&quot;+ck).value=&quot;&quot;;
+      card.querySelector(&quot;#rf-&quot;+ck).classList.remove(&quot;open&quot;);
+    }).catch(function(e){alert(&quot;Gagal: &quot;+e.message);})
+    .finally(function(){btn.disabled=false;btn.textContent=&quot;Kirim Balasan&quot;;});
+  }
+
+  function init(){ buildChips(); buildTabs(); loadChap(curChap); }
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe><iframe id="f-tch" title="Komentar The Copying Hell" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex,nofollow&quot; /&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://hell-copying-default-rtdb.firebaseio.com; img-src data:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot; /&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot; /&gt;
+&lt;title&gt;Panel Admin — The Copying Hell&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Crimson+Pro:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{
+  --font-display:&#x27;Cinzel&#x27;,&#x27;Times New Roman&#x27;,serif;
+  --font-body:&#x27;Crimson Pro&#x27;,Georgia,serif;
+  --font-ui:&#x27;Manrope&#x27;,-apple-system,&#x27;Segoe UI&#x27;,Roboto,sans-serif;
+  --bg:#0b0a0e;--bg-deep:#050409;--surface:#16131a;--surface-2:#1d1924;
+  --border:rgba(232,124,58,0.18);--text:#ece3d2;--text-dim:#9c9180;
+  --ember:#e8762f;--ember-soft:rgba(232,118,47,0.32);--blood:#a8281f;--gold:#d9ab5c;
+  --orb:#3ddc8f;--orb-soft:rgba(61,220,143,0.28);--danger:#e5493a;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html,body{margin:0;padding:0;}
+body{background:radial-gradient(circle at 50% -10%,var(--bg-deep),var(--bg) 62%);color:var(--text);font-family:var(--font-ui);min-height:100vh;-webkit-font-smoothing:antialiased;}
+button,input,textarea,select{font-family:var(--font-ui);}
+:focus-visible{outline:2px solid var(--orb);outline-offset:2px;}
+.wrap{max-width:720px;margin:0 auto;padding:1.2rem 1.1rem 4rem;}
+
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.2rem;}
+.login-card{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.8rem 1.5rem;box-shadow:0 10px 40px rgba(0,0,0,.5);}
+.eye{width:64px;height:64px;border-radius:50%;margin:0 auto 1rem;position:relative;background:radial-gradient(circle at 35% 30%,rgba(61,220,143,.95),rgba(20,60,45,.55) 42%,rgba(5,4,8,.96) 76%);box-shadow:0 0 28px 6px var(--orb-soft);}
+.eye::after{content:&#x27;&#x27;;position:absolute;left:50%;top:50%;width:10px;height:27px;background:#0a0806;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px 2px rgba(232,118,47,.55);animation:blink 4s ease-in-out infinite;}
+@keyframes blink{0%,100%{transform:translate(-50%,-50%) scaleY(1);}50%{transform:translate(-50%,-50%) scaleY(.7);}}
+h1{font-family:var(--font-display);font-size:1.3rem;text-align:center;margin:0 0 .3rem;}
+.sub{color:var(--text-dim);font-size:.84rem;text-align:center;margin:0 0 1.3rem;}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--text-dim);margin:.8rem 0 .3rem;letter-spacing:.03em;}
+input[type=email],input[type=password],input[type=text],textarea,select{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:.65rem .85rem;color:var(--text);font-size:.93rem;}
+textarea{min-height:80px;resize:vertical;}
+.check{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--text-dim);margin-top:.9rem;font-weight:500;}
+.check input{width:auto;}
+.btn{border:none;border-radius:10px;padding:.62rem 1.15rem;font-weight:700;font-size:.86rem;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .15s;}
+.btn:hover{transform:translateY(-1px);}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;}
+.btn-primary{background:linear-gradient(135deg,var(--ember),var(--blood));color:#fff8ee;}
+.btn-primary:hover{box-shadow:0 6px 16px var(--ember-soft);}
+.btn-ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border);}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid rgba(229,73,58,.45);}
+.btn-danger.confirm{background:var(--danger);color:#fff;}
+.btn-sm{padding:.38rem .75rem;font-size:.76rem;border-radius:8px;}
+.btn-block{width:100%;margin-top:1.2rem;}
+.msg{font-size:.82rem;min-height:1.2em;margin-top:.8rem;text-align:center;color:var(--danger);}
+.warn{background:rgba(232,118,47,.1);border:1px solid var(--border);border-radius:10px;padding:.7rem .85rem;font-size:.8rem;line-height:1.5;color:var(--gold);margin-bottom:1rem;}
+
+/* app */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.topbar h1{text-align:left;margin:0;font-size:1.1rem;}
+.who{font-size:.74rem;color:var(--text-dim);}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.1rem;}
+.panel h2{font-family:var(--font-display);font-size:1rem;margin:0 0 .2rem;}
+.panel .hint{font-size:.78rem;color:var(--text-dim);margin:0 0 .6rem;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+@media(max-width:520px){.grid2{grid-template-columns:1fr;}}
+.row-end{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.8rem;align-items:center;flex-wrap:wrap;}
+.count{font-size:.8rem;color:var(--text-dim);margin:0 0 .7rem;}
+
+.comment{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.95rem 1.05rem;margin-bottom:.8rem;}
+.meta{display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;}
+.cname{font-weight:700;color:var(--gold);font-size:.92rem;display:inline-flex;align-items:center;}
+.cname .dot{width:7px;height:7px;border-radius:50%;background:var(--orb);margin-right:.5rem;box-shadow:0 0 6px 1px var(--orb-soft);}
+.ctime{margin-left:auto;font-size:.72rem;color:var(--text-dim);white-space:nowrap;}
+.ctext{font-family:var(--font-body);font-size:1rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin:0;}
+.actions{display:flex;gap:.45rem;margin-top:.7rem;flex-wrap:wrap;}
+.replies{margin-top:.8rem;display:flex;flex-direction:column;gap:.55rem;}
+.reply{border-left:2px solid var(--ember);background:var(--surface-2);border-radius:0 10px 10px 0;padding:.6rem .8rem;}
+.rhead{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.2rem;}
+.badge{font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.15rem .5rem;border-radius:999px;color:#fff8ee;background:linear-gradient(135deg,var(--ember),var(--blood));}
+.badge.co{background:linear-gradient(135deg,#27a56f,#1a6b4b);}
+.rname{font-weight:700;color:var(--gold);font-size:.84rem;}
+.rtext{font-family:var(--font-body);font-size:.97rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;margin:0;}
+.rdel{margin-left:auto;}
+.replybox{margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--border);}
+.empty{text-align:center;color:var(--text-dim);padding:2rem 0;font-size:.9rem;}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:.6rem 1rem;border-radius:10px;font-size:.84rem;opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:90vw;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.err{border-color:var(--danger);color:var(--danger);}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- LOGIN --&gt;
+&lt;div class=&quot;login&quot; id=&quot;loginView&quot;&gt;
+  &lt;form class=&quot;login-card&quot; id=&quot;loginForm&quot; autocomplete=&quot;on&quot;&gt;
+    &lt;div class=&quot;eye&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;h1&gt;Panel Admin&lt;/h1&gt;
+    &lt;p class=&quot;sub&quot;&gt;The Copying Hell — khusus penulis&lt;/p&gt;
+    &lt;div class=&quot;warn&quot; id=&quot;setupWarn&quot; hidden&gt;API Key Firebase belum diisi. Buka &lt;b&gt;admin.html&lt;/b&gt;, cari &lt;b&gt;CONFIG.apiKey&lt;/b&gt;, lalu isi dengan Web API Key proyek Firebase-mu.&lt;/div&gt;
+    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;username&quot; required /&gt;
+    &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; required /&gt;
+    &lt;label class=&quot;check&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;remember&quot; /&gt; Ingat saya di perangkat ini&lt;/label&gt;
+    &lt;button class=&quot;btn btn-primary btn-block&quot; id=&quot;loginBtn&quot; type=&quot;submit&quot;&gt;Masuk&lt;/button&gt;
+    &lt;div class=&quot;msg&quot; id=&quot;loginMsg&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+
+&lt;!-- APP --&gt;
+&lt;div class=&quot;wrap&quot; id=&quot;appView&quot; hidden&gt;
+  &lt;div class=&quot;topbar&quot;&gt;
+    &lt;div&gt;
+      &lt;h1&gt;Panel Admin&lt;/h1&gt;
+      &lt;div class=&quot;who&quot; id=&quot;who&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;btn btn-ghost btn-sm&quot; id=&quot;logoutBtn&quot; type=&quot;button&quot;&gt;Keluar&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;section class=&quot;panel&quot;&gt;
+    &lt;h2&gt;Identitas Penulis&lt;/h2&gt;
+    &lt;p class=&quot;hint&quot;&gt;Nama ini tampil di badge balasan pada halaman publik.&lt;/p&gt;
+    &lt;div class=&quot;grid2&quot;&gt;
+      &lt;div&gt;
+        &lt;label for=&quot;authorName&quot;&gt;Nama Author&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;authorName&quot; maxlength=&quot;40&quot; placeholder=&quot;mis. Okta Anggara&quot; /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;label for=&quot;coauthorName&quot;&gt;Nama Co-Author&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;coauthorName&quot; maxlength=&quot;40&quot; placeholder=&quot;Nama co-author&quot; /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;row-end&quot;&gt;&lt;button class=&quot;btn btn-primary btn-sm&quot; id=&quot;saveAuthors&quot; type=&quot;button&quot;&gt;Simpan Nama&lt;/button&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;p class=&quot;count&quot; id=&quot;count&quot;&gt;&lt;/p&gt;
+  &lt;div id=&quot;list&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(function(){
+  &#x27;use strict&#x27;;
+
+  /* ===================== KONFIGURASI ===================== */
+  var CONFIG = {
+    apiKey: &#x27;AIzaSyDpe99ydxM2IAwBjtsPTrI1nNy5rrhZJDQ&#x27;,   // Project settings → General → Web API Key
+    dbUrl:  &#x27;https://hell-copying-default-rtdb.firebaseio.com&#x27;
+  };
+  /* ======================================================= */
+
+  var KEY = &#x27;tch_admin_session&#x27;;
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {
+    session:null, comments:{}, authors:{author:&#x27;&#x27;,coauthor:&#x27;&#x27;},
+    drafts:{}, replyBy:{}, openReply:{}, confirm:null
+  };
+  var es = null, refreshTimer = null, confirmTimer = null, toastTimer = null;
+
+  function esc(s){
+    return String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,function(c){return {&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c];});
+  }
+  function fmt(ts){
+    if(!ts) return &#x27;&#x27;;
+    try{ return new Date(ts).toLocaleString(&#x27;id-ID&#x27;,{day:&#x27;numeric&#x27;,month:&#x27;short&#x27;,hour:&#x27;2-digit&#x27;,minute:&#x27;2-digit&#x27;}); }
+    catch(e){ return &#x27;&#x27;; }
+  }
+  function toast(msg, isErr){
+    var t = $(&#x27;toast&#x27;);
+    t.textContent = msg;
+    t.className = &#x27;toast show&#x27; + (isErr ? &#x27; err&#x27; : &#x27;&#x27;);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.className = &#x27;toast&#x27;; }, 2800);
+  }
+
+  /* ---------- auth (Firebase Auth REST) ---------- */
+  function authCall(url, init){
+    return fetch(url, init).then(function(r){
+      return r.json().then(function(d){
+        if(!r.ok){ var e = new Error((d.error &amp;&amp; d.error.message) || &#x27;AUTH_ERROR&#x27;); e.code = e.message; throw e; }
+        return d;
+      });
+    });
+  }
+  function signIn(email, password){
+    return authCall(&#x27;https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=&#x27; + encodeURIComponent(CONFIG.apiKey), {
+      method:&#x27;POST&#x27;, headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},
+      body: JSON.stringify({ email:email, password:password, returnSecureToken:true })
+    }).then(function(d){
+      return { idToken:d.idToken, refreshToken:d.refreshToken, expiresAt:Date.now()+ (parseInt(d.expiresIn,10)||3600)*1000, email:d.email };
+    });
+  }
+  function refresh(refreshToken, email){
+    return authCall(&#x27;https://securetoken.googleapis.com/v1/token?key=&#x27; + encodeURIComponent(CONFIG.apiKey), {
+      method:&#x27;POST&#x27;, headers:{&#x27;Content-Type&#x27;:&#x27;application/x-www-form-urlencoded&#x27;},
+      body:&#x27;grant_type=refresh_token&amp;refresh_token=&#x27; + encodeURIComponent(refreshToken)
+    }).then(function(d){
+      return { idToken:d.id_token, refreshToken:d.refresh_token, expiresAt:Date.now()+(parseInt(d.expires_in,10)||3600)*1000, email:email||&#x27;&#x27; };
+    });
+  }
+  function getToken(){
+    var s = state.session;
+    if(!s) return Promise.reject(new Error(&#x27;NO_SESSION&#x27;));
+    if(s.expiresAt - Date.now() &gt; 60000) return Promise.resolve(s.idToken);
+    return refresh(s.refreshToken, s.email).then(function(ns){
+      state.session = ns; persist(); return ns.idToken;
+    });
+  }
+  function persist(){
+    var store = localStorage.getItem(KEY+&#x27;_mode&#x27;) === &#x27;local&#x27; ? localStorage : sessionStorage;
+    try{ store.setItem(KEY, JSON.stringify({ refreshToken:state.session.refreshToken, email:state.session.email })); }catch(e){}
+  }
+  function clearStored(){
+    try{ sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); localStorage.removeItem(KEY+&#x27;_mode&#x27;); }catch(e){}
+  }
+  function readStored(){
+    try{ return JSON.parse(sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || &#x27;null&#x27;); }catch(e){ return null; }
+  }
+
+  /* ---------- database (RTDB REST, selalu membawa token) ---------- */
+  function api(path, method, body){
+    return getToken().then(function(tok){
+      var init = { method: method || &#x27;GET&#x27; };
+      if(body !== undefined){ init.headers = {&#x27;Content-Type&#x27;:&#x27;application/json&#x27;}; init.body = JSON.stringify(body); }
+      return fetch(CONFIG.dbUrl + path + &#x27;.json?auth=&#x27; + encodeURIComponent(tok), init);
+    }).then(function(r){
+      if(!r.ok){ var e = new Error(&#x27;HTTP &#x27; + r.status); e.status = r.status; throw e; }
+      return r.json();
+    });
+  }
+  function explain(err){
+    if(err &amp;&amp; (err.status === 401 || err.status === 403)) return &#x27;Ditolak server: akun ini tidak punya izin admin (cek Rules &amp; UID).&#x27;;
+    return &#x27;Gagal terhubung. Coba lagi.&#x27;;
+  }
+
+  /* ---------- realtime ---------- */
+  function applyPath(root, path, data, isPut){
+    var parts = path.split(&#x27;/&#x27;).filter(Boolean), k;
+    if(!parts.length){
+      if(isPut) return data || {};
+      root = root || {};
+      if(data &amp;&amp; typeof data === &#x27;object&#x27;){ for(k in data){ if(data[k] === null) delete root[k]; else root[k] = data[k]; } }
+      return root;
+    }
+    root = root || {};
+    var cur = root;
+    for(var i=0;i&lt;parts.length-1;i++){
+      if(typeof cur[parts[i]] !== &#x27;object&#x27; || cur[parts[i]] === null) cur[parts[i]] = {};
+      cur = cur[parts[i]];
+    }
+    var last = parts[parts.length-1];
+    if(isPut){ if(data === null) delete cur[last]; else cur[last] = data; }
+    else if(data &amp;&amp; typeof data === &#x27;object&#x27;){
+      if(typeof cur[last] !== &#x27;object&#x27; || cur[last] === null) cur[last] = {};
+      for(k in data){ if(data[k] === null) delete cur[last][k]; else cur[last][k] = data[k]; }
+    }
+    return root;
+  }
+  function stopStream(){ if(es){ es.close(); es = null; } }
+  function startStream(){
+    stopStream();
+    getToken().then(function(tok){
+      es = new EventSource(CONFIG.dbUrl + &#x27;/comments.json?auth=&#x27; + encodeURIComponent(tok));
+      [&#x27;put&#x27;,&#x27;patch&#x27;].forEach(function(type){
+        es.addEventListener(type, function(e){
+          try{ var d = JSON.parse(e.data); state.comments = applyPath(state.comments, d.path, d.data, type === &#x27;put&#x27;); render(); }catch(err){}
+        });
+      });
+      es.addEventListener(&#x27;auth_revoked&#x27;, function(){ if(state.session){ state.session.expiresAt = 0; startStream(); } });
+    }).catch(function(){});
+  }
+
+  /* ---------- render ---------- */
+  function roleLabel(by){
+    var n = by === &#x27;coauthor&#x27; ? state.authors.coauthor : state.authors.author;
+    var base = by === &#x27;coauthor&#x27; ? &#x27;Co-Author&#x27; : &#x27;Author&#x27;;
+    return n ? base + &#x27; — &#x27; + n : base + &#x27; (nama belum diisi)&#x27;;
+  }
+  function replyHTML(cid, rid, r){
+    var isCo = r.by === &#x27;coauthor&#x27;, nm = isCo ? state.authors.coauthor : state.authors.author;
+    var ck = &#x27;r:&#x27; + cid + &#x27;:&#x27; + rid, asking = state.confirm === ck;
+    return &#x27;&lt;div class=&quot;reply&quot;&gt;&lt;div class=&quot;rhead&quot;&gt;&#x27; +
+      &#x27;&lt;span class=&quot;badge&#x27; + (isCo ? &#x27; co&#x27; : &#x27;&#x27;) + &#x27;&quot;&gt;&#x27; + (isCo ? &#x27;Co-Author&#x27; : &#x27;Author&#x27;) + &#x27;&lt;/span&gt;&#x27; +
+      (nm ? &#x27;&lt;span class=&quot;rname&quot;&gt;&#x27; + esc(nm) + &#x27;&lt;/span&gt;&#x27; : &#x27;&#x27;) +
+      &#x27;&lt;span class=&quot;ctime&quot;&gt;&#x27; + fmt(r.ts) + &#x27;&lt;/span&gt;&#x27; +
+      &#x27;&lt;button class=&quot;btn btn-danger btn-sm rdel&#x27; + (asking ? &#x27; confirm&#x27; : &#x27;&#x27;) + &#x27;&quot; data-act=&quot;del-reply&quot; data-id=&quot;&#x27; + esc(cid) + &#x27;&quot; data-rid=&quot;&#x27; + esc(rid) + &#x27;&quot;&gt;&#x27; + (asking ? &#x27;Yakin hapus?&#x27; : &#x27;Hapus&#x27;) + &#x27;&lt;/button&gt;&#x27; +
+      &#x27;&lt;/div&gt;&lt;p class=&quot;rtext&quot;&gt;&#x27; + esc(r.text) + &#x27;&lt;/p&gt;&lt;/div&gt;&#x27;;
+  }
+  function commentHTML(id, c){
+    var replies = c.replies &amp;&amp; typeof c.replies === &#x27;object&#x27; ? Object.keys(c.replies).map(function(k){ return [k, c.replies[k]]; })
+      .filter(function(x){ return x[1] &amp;&amp; x[1].text; }).sort(function(a,b){ return (a[1].ts||0)-(b[1].ts||0); }) : [];
+    var asking = state.confirm === &#x27;c:&#x27; + id;
+    var open = !!state.openReply[id], by = state.replyBy[id] || &#x27;author&#x27;;
+    var html = &#x27;&lt;article class=&quot;comment&quot; data-cid=&quot;&#x27; + esc(id) + &#x27;&quot;&gt;&lt;div class=&quot;meta&quot;&gt;&#x27; +
+      &#x27;&lt;span class=&quot;cname&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&#x27; + esc(c.name) + &#x27;&lt;/span&gt;&lt;span class=&quot;ctime&quot;&gt;&#x27; + fmt(c.ts) + &#x27;&lt;/span&gt;&lt;/div&gt;&#x27; +
+      &#x27;&lt;p class=&quot;ctext&quot;&gt;&#x27; + esc(c.text) + &#x27;&lt;/p&gt;&#x27;;
+    if(replies.length){
+      html += &#x27;&lt;div class=&quot;replies&quot;&gt;&#x27; + replies.map(function(x){ return replyHTML(id, x[0], x[1]); }).join(&#x27;&#x27;) + &#x27;&lt;/div&gt;&#x27;;
+    }
+    html += &#x27;&lt;div class=&quot;actions&quot;&gt;&#x27; +
+      &#x27;&lt;button class=&quot;btn btn-ghost btn-sm&quot; data-act=&quot;toggle-reply&quot; data-id=&quot;&#x27; + esc(id) + &#x27;&quot;&gt;&#x27; + (open ? &#x27;Tutup&#x27; : &#x27;Balas&#x27;) + &#x27;&lt;/button&gt;&#x27; +
+      &#x27;&lt;button class=&quot;btn btn-danger btn-sm&#x27; + (asking ? &#x27; confirm&#x27; : &#x27;&#x27;) + &#x27;&quot; data-act=&quot;del-comment&quot; data-id=&quot;&#x27; + esc(id) + &#x27;&quot;&gt;&#x27; + (asking ? &#x27;Yakin hapus komentar + balasannya?&#x27; : &#x27;Hapus&#x27;) + &#x27;&lt;/button&gt;&lt;/div&gt;&#x27;;
+    if(open){
+      html += &#x27;&lt;div class=&quot;replybox&quot;&gt;&lt;label&gt;Balas sebagai&lt;/label&gt;&#x27; +
+        &#x27;&lt;select data-by=&quot;&#x27; + esc(id) + &#x27;&quot;&gt;&#x27; +
+          &#x27;&lt;option value=&quot;author&quot;&#x27; + (by === &#x27;author&#x27; ? &#x27; selected&#x27; : &#x27;&#x27;) + &#x27;&gt;&#x27; + esc(roleLabel(&#x27;author&#x27;)) + &#x27;&lt;/option&gt;&#x27; +
+          &#x27;&lt;option value=&quot;coauthor&quot;&#x27; + (by === &#x27;coauthor&#x27; ? &#x27; selected&#x27; : &#x27;&#x27;) + &#x27;&gt;&#x27; + esc(roleLabel(&#x27;coauthor&#x27;)) + &#x27;&lt;/option&gt;&lt;/select&gt;&#x27; +
+        &#x27;&lt;label&gt;Balasan&lt;/label&gt;&lt;textarea maxlength=&quot;1000&quot; data-draft=&quot;&#x27; + esc(id) + &#x27;&quot; placeholder=&quot;Tulis balasan...&quot;&gt;&#x27; + esc(state.drafts[id] || &#x27;&#x27;) + &#x27;&lt;/textarea&gt;&#x27; +
+        &#x27;&lt;div class=&quot;row-end&quot;&gt;&lt;button class=&quot;btn btn-primary btn-sm&quot; data-act=&quot;send-reply&quot; data-id=&quot;&#x27; + esc(id) + &#x27;&quot;&gt;Kirim Balasan&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+    }
+    return html + &#x27;&lt;/article&gt;&#x27;;
+  }
+  function render(){
+    var ae = document.activeElement, keep = null;
+    if(ae &amp;&amp; ae.getAttribute &amp;&amp; ae.getAttribute(&#x27;data-draft&#x27;)){
+      keep = { id: ae.getAttribute(&#x27;data-draft&#x27;), s: ae.selectionStart, e: ae.selectionEnd };
+    }
+    var ids = Object.keys(state.comments).filter(function(id){ var c = state.comments[id]; return c &amp;&amp; c.name &amp;&amp; c.text; })
+      .sort(function(a,b){ return (state.comments[b].ts||0) - (state.comments[a].ts||0); });
+    $(&#x27;count&#x27;).textContent = ids.length + &#x27; komentar&#x27;;
+    $(&#x27;list&#x27;).innerHTML = ids.length ? ids.map(function(id){ return commentHTML(id, state.comments[id]); }).join(&#x27;&#x27;)
+      : &#x27;&lt;p class=&quot;empty&quot;&gt;Belum ada komentar masuk.&lt;/p&gt;&#x27;;
+    if(keep){
+      var ta = document.querySelector(&#x27;textarea[data-draft=&quot;&#x27; + (window.CSS &amp;&amp; CSS.escape ? CSS.escape(keep.id) : keep.id) + &#x27;&quot;]&#x27;);
+      if(ta){ ta.focus(); try{ ta.setSelectionRange(keep.s, keep.e); }catch(e){} }
+    }
+  }
+  function armConfirm(key){
+    state.confirm = key; render();
+    clearTimeout(confirmTimer);
+    confirmTimer = setTimeout(function(){ state.confirm = null; render(); }, 4000);
+  }
+
+  /* ---------- actions ---------- */
+  $(&#x27;list&#x27;).addEventListener(&#x27;click&#x27;, function(e){
+    var b = e.target.closest(&#x27;button[data-act]&#x27;);
+    if(!b) return;
+    var act = b.getAttribute(&#x27;data-act&#x27;), id = b.getAttribute(&#x27;data-id&#x27;), rid = b.getAttribute(&#x27;data-rid&#x27;);
+    if(act === &#x27;toggle-reply&#x27;){ state.openReply[id] = !state.openReply[id]; render(); return; }
+    if(act === &#x27;del-comment&#x27;){
+      if(state.confirm !== &#x27;c:&#x27; + id){ armConfirm(&#x27;c:&#x27; + id); return; }
+      state.confirm = null;
+      api(&#x27;/comments/&#x27; + encodeURIComponent(id), &#x27;DELETE&#x27;).then(function(){
+        delete state.comments[id]; render(); toast(&#x27;Komentar dihapus.&#x27;);
+      }).catch(function(err){ toast(explain(err), true); render(); });
+      return;
+    }
+    if(act === &#x27;del-reply&#x27;){
+      var k = &#x27;r:&#x27; + id + &#x27;:&#x27; + rid;
+      if(state.confirm !== k){ armConfirm(k); return; }
+      state.confirm = null;
+      api(&#x27;/comments/&#x27; + encodeURIComponent(id) + &#x27;/replies/&#x27; + encodeURIComponent(rid), &#x27;DELETE&#x27;).then(function(){
+        if(state.comments[id] &amp;&amp; state.comments[id].replies) delete state.comments[id].replies[rid];
+        render(); toast(&#x27;Balasan dihapus.&#x27;);
+      }).catch(function(err){ toast(explain(err), true); render(); });
+      return;
+    }
+    if(act === &#x27;send-reply&#x27;){
+      var text = (state.drafts[id] || &#x27;&#x27;).trim();
+      if(!text){ toast(&#x27;Tulis balasan dulu.&#x27;, true); return; }
+      var by = state.replyBy[id] || &#x27;author&#x27;;
+      b.disabled = true;
+      var payload = { by:by, text:text.slice(0,1000), ts:Date.now() };
+      api(&#x27;/comments/&#x27; + encodeURIComponent(id) + &#x27;/replies&#x27;, &#x27;POST&#x27;, payload).then(function(res){
+        if(res &amp;&amp; res.name){
+          if(!state.comments[id]) state.comments[id] = {};
+          if(!state.comments[id].replies) state.comments[id].replies = {};
+          state.comments[id].replies[res.name] = payload;
+        }
+        state.drafts[id] = &#x27;&#x27;; state.openReply[id] = false;
+        render(); toast(&#x27;Balasan terkirim.&#x27;);
+      }).catch(function(err){ b.disabled = false; toast(explain(err), true); });
+    }
+  });
+  $(&#x27;list&#x27;).addEventListener(&#x27;input&#x27;, function(e){
+    var id = e.target.getAttribute &amp;&amp; e.target.getAttribute(&#x27;data-draft&#x27;);
+    if(id) state.drafts[id] = e.target.value;
+  });
+  $(&#x27;list&#x27;).addEventListener(&#x27;change&#x27;, function(e){
+    var id = e.target.getAttribute &amp;&amp; e.target.getAttribute(&#x27;data-by&#x27;);
+    if(id) state.replyBy[id] = e.target.value;
+  });
+
+  $(&#x27;saveAuthors&#x27;).addEventListener(&#x27;click&#x27;, function(){
+    var a = $(&#x27;authorName&#x27;).value.trim().slice(0,40), c = $(&#x27;coauthorName&#x27;).value.trim().slice(0,40);
+    var btn = this; btn.disabled = true;
+    api(&#x27;/settings/authors&#x27;, &#x27;PUT&#x27;, { author:a, coauthor:c }).then(function(){
+      state.authors = { author:a, coauthor:c }; render(); toast(&#x27;Nama tersimpan.&#x27;);
+    }).catch(function(err){ toast(explain(err), true); }).then(function(){ btn.disabled = false; });
+  });
+
+  /* ---------- session flow ---------- */
+  function showApp(){
+    $(&#x27;loginView&#x27;).hidden = true; $(&#x27;appView&#x27;).hidden = false;
+    $(&#x27;who&#x27;).textContent = &#x27;Masuk sebagai &#x27; + (state.session.email || &#x27;admin&#x27;);
+    $(&#x27;password&#x27;).value = &#x27;&#x27;;
+    api(&#x27;/settings/authors&#x27;).then(function(d){
+      if(d){ state.authors = { author:d.author||&#x27;&#x27;, coauthor:d.coauthor||&#x27;&#x27; }; }
+      $(&#x27;authorName&#x27;).value = state.authors.author; $(&#x27;coauthorName&#x27;).value = state.authors.coauthor;
+    }).catch(function(){});
+    api(&#x27;/comments&#x27;).then(function(d){ state.comments = d || {}; render(); startStream(); }).catch(function(err){ toast(explain(err), true); });
+    clearInterval(refreshTimer);
+    refreshTimer = setInterval(function(){ if(state.session){ state.session.expiresAt = 0; startStream(); } }, 40*60*1000);
+  }
+  function showLogin(msg){
+    stopStream(); clearInterval(refreshTimer);
+    state.session = null; state.comments = {};
+    $(&#x27;appView&#x27;).hidden = true; $(&#x27;loginView&#x27;).hidden = false;
+    $(&#x27;loginMsg&#x27;).textContent = msg || &#x27;&#x27;;
+  }
+  // Gerbang admin: hanya UID admin yang boleh membaca /admin (diatur di Rules).
+  function verifyAdmin(){
+    return api(&#x27;/admin&#x27;).then(function(){ return true; }).catch(function(err){
+      if(err &amp;&amp; (err.status === 401 || err.status === 403)) return false;
+      throw err;
+    });
+  }
+  function logout(msg){ clearStored(); showLogin(msg); }
+
+  $(&#x27;logoutBtn&#x27;).addEventListener(&#x27;click&#x27;, function(){ logout(&#x27;Kamu sudah keluar.&#x27;); });
+  $(&#x27;loginForm&#x27;).addEventListener(&#x27;submit&#x27;, function(e){
+    e.preventDefault();
+    if(CONFIG.apiKey.indexOf(&#x27;ISI_&#x27;) === 0) return;
+    var btn = $(&#x27;loginBtn&#x27;); btn.disabled = true; $(&#x27;loginMsg&#x27;).textContent = &#x27;&#x27;;
+    var remember = $(&#x27;remember&#x27;).checked;
+    signIn($(&#x27;email&#x27;).value.trim(), $(&#x27;password&#x27;).value).then(function(sess){
+      state.session = sess;
+      return verifyAdmin().then(function(ok){
+        if(!ok){ logout(&#x27;Akun ini tidak punya akses admin.&#x27;); return; }
+        try{ if(remember) localStorage.setItem(KEY+&#x27;_mode&#x27;,&#x27;local&#x27;); else localStorage.removeItem(KEY+&#x27;_mode&#x27;); }catch(err){}
+        persist(); showApp();
+      });
+    }).catch(function(err){
+      var c = err &amp;&amp; err.code || &#x27;&#x27;;
+      var m = &#x27;Email atau password salah.&#x27;;
+      if(c.indexOf(&#x27;TOO_MANY_ATTEMPTS&#x27;) === 0) m = &#x27;Terlalu banyak percobaan. Tunggu beberapa menit.&#x27;;
+      else if(c.indexOf(&#x27;API_KEY&#x27;) !== -1) m = &#x27;API Key Firebase tidak valid.&#x27;;
+      else if(!c) m = &#x27;Gagal terhubung. Coba lagi.&#x27;;
+      $(&#x27;loginMsg&#x27;).textContent = m;
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  /* ---------- init ---------- */
+  if(CONFIG.apiKey.indexOf(&#x27;ISI_&#x27;) === 0){
+    $(&#x27;setupWarn&#x27;).hidden = false; $(&#x27;loginBtn&#x27;).disabled = true;
+  } else {
+    var st = readStored();
+    if(st &amp;&amp; st.refreshToken){
+      refresh(st.refreshToken, st.email).then(function(sess){
+        state.session = sess;
+        return verifyAdmin().then(function(ok){ if(ok){ persist(); showApp(); } else { logout(&#x27;&#x27;); } });
+      }).catch(function(){ clearStored(); });
+    }
+  }
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<script>
+var sel=document.getElementById('mode');
+function show(k){document.querySelectorAll('iframe').forEach(function(f){f.classList.toggle('on',f.id==='f-'+k)});try{localStorage.setItem('admin-novel-mode',k)}catch(e){}}
+sel.addEventListener('change',function(){show(sel.value)});
+var saved=null;try{saved=localStorage.getItem('admin-novel-mode')}catch(e){}
+if(saved&&document.getElementById('f-'+saved))sel.value=saved;
+show(sel.value);
+</script></body></html>
