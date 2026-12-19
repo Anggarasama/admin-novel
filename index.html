@@ -1033,6 +1033,8 @@ textarea{min-height:80px;resize:vertical;}
     &lt;div class=&quot;row-end&quot;&gt;&lt;button class=&quot;btn btn-primary btn-sm&quot; id=&quot;saveAuthors&quot; type=&quot;button&quot;&gt;Simpan Nama&lt;/button&gt;&lt;/div&gt;
   &lt;/section&gt;
 
+  &lt;section class=&quot;panel&quot;&gt;&lt;h2&gt;Bab&lt;/h2&gt;&lt;p class=&quot;hint&quot;&gt;Pilih bab yang komentarnya mau dibalas.&lt;/p&gt;
+    &lt;select id=&quot;chapSel&quot;&gt;&lt;option value=&quot;comments&quot;&gt;Prolog&lt;/option&gt;&lt;option value=&quot;comments_bab1&quot;&gt;Bab 1&lt;/option&gt;&lt;/select&gt;&lt;/section&gt;
   &lt;p class=&quot;count&quot; id=&quot;count&quot;&gt;&lt;/p&gt;
   &lt;div id=&quot;list&quot;&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -1054,7 +1056,7 @@ textarea{min-height:80px;resize:vertical;}
   var $ = function(id){ return document.getElementById(id); };
   var state = {
     session:null, comments:{}, authors:{author:&#x27;&#x27;,coauthor:&#x27;&#x27;},
-    drafts:{}, replyBy:{}, openReply:{}, confirm:null
+    drafts:{}, replyBy:{}, openReply:{}, confirm:null, collection:&#x27;comments&#x27;
   };
   var es = null, refreshTimer = null, confirmTimer = null, toastTimer = null;
 
@@ -1161,7 +1163,7 @@ textarea{min-height:80px;resize:vertical;}
   function startStream(){
     stopStream();
     getToken().then(function(tok){
-      es = new EventSource(CONFIG.dbUrl + &#x27;/comments.json?auth=&#x27; + encodeURIComponent(tok));
+      es = new EventSource(CONFIG.dbUrl + &#x27;/&#x27; + state.collection + &#x27;.json?auth=&#x27; + encodeURIComponent(tok));
       [&#x27;put&#x27;,&#x27;patch&#x27;].forEach(function(type){
         es.addEventListener(type, function(e){
           try{ var d = JSON.parse(e.data); state.comments = applyPath(state.comments, d.path, d.data, type === &#x27;put&#x27;); render(); }catch(err){}
@@ -1241,7 +1243,7 @@ textarea{min-height:80px;resize:vertical;}
     if(act === &#x27;del-comment&#x27;){
       if(state.confirm !== &#x27;c:&#x27; + id){ armConfirm(&#x27;c:&#x27; + id); return; }
       state.confirm = null;
-      api(&#x27;/comments/&#x27; + encodeURIComponent(id), &#x27;DELETE&#x27;).then(function(){
+      api(&#x27;/&#x27; + state.collection + &#x27;/&#x27; + encodeURIComponent(id), &#x27;DELETE&#x27;).then(function(){
         delete state.comments[id]; render(); toast(&#x27;Komentar dihapus.&#x27;);
       }).catch(function(err){ toast(explain(err), true); render(); });
       return;
@@ -1250,7 +1252,7 @@ textarea{min-height:80px;resize:vertical;}
       var k = &#x27;r:&#x27; + id + &#x27;:&#x27; + rid;
       if(state.confirm !== k){ armConfirm(k); return; }
       state.confirm = null;
-      api(&#x27;/comments/&#x27; + encodeURIComponent(id) + &#x27;/replies/&#x27; + encodeURIComponent(rid), &#x27;DELETE&#x27;).then(function(){
+      api(&#x27;/&#x27; + state.collection + &#x27;/&#x27; + encodeURIComponent(id) + &#x27;/replies/&#x27; + encodeURIComponent(rid), &#x27;DELETE&#x27;).then(function(){
         if(state.comments[id] &amp;&amp; state.comments[id].replies) delete state.comments[id].replies[rid];
         render(); toast(&#x27;Balasan dihapus.&#x27;);
       }).catch(function(err){ toast(explain(err), true); render(); });
@@ -1262,7 +1264,7 @@ textarea{min-height:80px;resize:vertical;}
       var by = state.replyBy[id] || &#x27;author&#x27;;
       b.disabled = true;
       var payload = { by:by, text:text.slice(0,1000), ts:Date.now() };
-      api(&#x27;/comments/&#x27; + encodeURIComponent(id) + &#x27;/replies&#x27;, &#x27;POST&#x27;, payload).then(function(res){
+      api(&#x27;/&#x27; + state.collection + &#x27;/&#x27; + encodeURIComponent(id) + &#x27;/replies&#x27;, &#x27;POST&#x27;, payload).then(function(res){
         if(res &amp;&amp; res.name){
           if(!state.comments[id]) state.comments[id] = {};
           if(!state.comments[id].replies) state.comments[id].replies = {};
@@ -1282,6 +1284,7 @@ textarea{min-height:80px;resize:vertical;}
     if(id) state.replyBy[id] = e.target.value;
   });
 
+  $(&#x27;chapSel&#x27;).addEventListener(&#x27;change&#x27;, function(){ state.collection = this.value; state.comments = {}; render(); api(&#x27;/&#x27; + state.collection).then(function(d){ state.comments = d || {}; render(); startStream(); }).catch(function(err){ toast(explain(err), true); }); });
   $(&#x27;saveAuthors&#x27;).addEventListener(&#x27;click&#x27;, function(){
     var a = $(&#x27;authorName&#x27;).value.trim().slice(0,40), c = $(&#x27;coauthorName&#x27;).value.trim().slice(0,40);
     var btn = this; btn.disabled = true;
@@ -1299,7 +1302,7 @@ textarea{min-height:80px;resize:vertical;}
       if(d){ state.authors = { author:d.author||&#x27;&#x27;, coauthor:d.coauthor||&#x27;&#x27; }; }
       $(&#x27;authorName&#x27;).value = state.authors.author; $(&#x27;coauthorName&#x27;).value = state.authors.coauthor;
     }).catch(function(){});
-    api(&#x27;/comments&#x27;).then(function(d){ state.comments = d || {}; render(); startStream(); }).catch(function(err){ toast(explain(err), true); });
+    api(&#x27;/&#x27; + state.collection).then(function(d){ state.comments = d || {}; render(); startStream(); }).catch(function(err){ toast(explain(err), true); });
     clearInterval(refreshTimer);
     refreshTimer = setInterval(function(){ if(state.session){ state.session.expiresAt = 0; startStream(); } }, 40*60*1000);
   }
